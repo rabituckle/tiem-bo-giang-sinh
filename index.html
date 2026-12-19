@@ -1,0 +1,2936 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tiệm Bơ Giáng Sinh 🥑🎄</title>
+
+  <!-- Google Fonts: Quicksand, Be Vietnam Pro, Space Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Quicksand:wght@600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            vanilla: '#FFFDF7',
+            avocadoLight: '#F4F9F1',
+            avocadoMedium: '#C8DFC2',
+            avocadoDark: '#4A7C59',
+            peppermint: '#E63946',
+            peppermintDark: '#B52A36',
+            caramel: '#D4A373',
+            forestText: '#2B3A2E',
+          },
+          fontFamily: {
+            display: ['Quicksand', 'sans-serif'],
+            body: ['"Be Vietnam Pro"', 'sans-serif'],
+            mono: ['"Space Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-vanilla: #FFFDF7;
+      --bg-card: #F4F9F1;
+      --accent-green: #4A7C59;
+      --accent-red: #E63946;
+      --accent-caramel: #D4A373;
+      --text-main: #2B3A2E;
+      --shadow-green: #C8DFC2;
+      --shadow-red: #B52A36;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-vanilla);
+      color: var(--text-main);
+      font-family: 'Be Vietnam Pro', sans-serif;
+      overflow-x: hidden;
+      background-image: radial-gradient(#E3ECE0 1.4px, transparent 1.4px);
+      background-size: 24px 24px;
+    }
+
+    h1, h2, h3, .font-candy {
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    /* Thanh sọc kẹo gậy (Candy Cane Stripe) */
+    .candy-stripe-bar {
+      height: 10px;
+      width: 100%;
+      background: repeating-linear-gradient(
+        -45deg,
+        #E63946,
+        #E63946 12px,
+        #FFFFFF 12px,
+        #FFFFFF 24px,
+        #4A7C59 24px,
+        #4A7C59 28px,
+        #FFFFFF 28px,
+        #FFFFFF 40px
+      );
+    }
+
+    .candy-border-box {
+      position: relative;
+      background: #FFFDF7;
+      border-radius: 28px;
+      padding: 6px;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        #E63946,
+        #E63946 14px,
+        #FFFDF7 14px,
+        #FFFDF7 28px
+      );
+      box-shadow: 0 8px 0 #C8DFC2;
+    }
+
+    /* Thẻ chọn dạng sticker kẹo dẻo */
+    .sticker-card {
+      background-color: var(--bg-card);
+      border: 2px solid #D5E6D0;
+      border-radius: 24px;
+      box-shadow: 0 4px 0 var(--shadow-green);
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .sticker-card:hover {
+      transform: translateY(-2px);
+      border-color: #9EC495;
+    }
+
+    .sticker-card:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--shadow-green);
+    }
+
+    .sticker-card.selected {
+      background-color: #FFF4F4;
+      border-color: var(--accent-red);
+      box-shadow: 0 4px 0 var(--shadow-red);
+    }
+
+    .sticker-card.selected:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--shadow-red);
+    }
+
+    /* Nút bấm kẹo tròn */
+    .candy-btn-red {
+      background-color: var(--accent-red);
+      color: #FFFFFF;
+      border-radius: 999px;
+      box-shadow: 0 4px 0 var(--shadow-red);
+      transition: all 0.15s ease;
+    }
+
+    .candy-btn-red:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.04);
+    }
+
+    .candy-btn-red:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--shadow-red);
+    }
+
+    .candy-btn-green {
+      background-color: var(--accent-green);
+      color: #FFFFFF;
+      border-radius: 999px;
+      box-shadow: 0 4px 0 #31563C;
+      transition: all 0.15s ease;
+    }
+
+    .candy-btn-green:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+    }
+
+    .candy-btn-green:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #31563C;
+    }
+
+    .candy-pill-toggle {
+      border-radius: 999px;
+      border: 2px solid #C8DFC2;
+      background-color: #F4F9F1;
+      box-shadow: 0 3px 0 #C8DFC2;
+      transition: all 0.15s ease;
+    }
+
+    .candy-pill-toggle.active {
+      background-color: #4A7C59;
+      color: #FFFFFF;
+      border-color: #365E42;
+      box-shadow: 0 3px 0 #2B4B35;
+    }
+
+    .candy-pill-toggle:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #C8DFC2;
+    }
+
+    @keyframes floatAvo {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-6px) rotate(2deg); }
+    }
+
+    .avo-mascot-float {
+      animation: floatAvo 3.2s ease-in-out infinite;
+    }
+
+    @keyframes popCheck {
+      0% { transform: scale(0.5); }
+      65% { transform: scale(1.22); }
+      100% { transform: scale(1); }
+    }
+
+    .animate-pop {
+      animation: popCheck 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .animate-shake {
+      animation: gentleShake 0.36s ease-in-out;
+    }
+
+    @keyframes hintPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 4px 0 #B52A36, 0 0 0 0 rgba(230, 57, 70, 0.6); }
+      50% { transform: scale(1.1); box-shadow: 0 4px 0 #B52A36, 0 0 0 10px rgba(230, 57, 70, 0); }
+    }
+
+    .hint-glow {
+      border-color: #E63946 !important;
+      background-color: #FFF0F1 !important;
+      animation: hintPulse 0.8s ease-in-out 2;
+    }
+
+    /* Mũ Noel tí hon đội trên ô emoji đã mở khóa */
+    .mini-santa-hat {
+      position: absolute;
+      top: -11px;
+      right: -6px;
+      width: 22px;
+      height: 18px;
+      pointer-events: none;
+      transform: rotate(16deg);
+      filter: drop-shadow(0 1px 1px rgba(0,0,0,0.18));
+    }
+
+    .ticket-divider {
+      position: relative;
+      border-top: 2.5px dashed #D4A373;
+      margin: 14px 0;
+    }
+
+    .ticket-divider::before,
+    .ticket-divider::after {
+      content: '';
+      position: absolute;
+      top: -12px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background-color: #E63946;
+    }
+
+    .ticket-divider::before { left: -24px; }
+    .ticket-divider::after { right: -24px; }
+
+    /* Khung Polaroid & Băng dính Washi trên Thiệp */
+    .polaroid-card {
+      background: #FFFFFF;
+      border: 2px solid #D5E6D0;
+      border-radius: 16px;
+      padding: 8px 8px 10px 8px;
+      box-shadow: 0 4px 0 #C8DFC2;
+      transform: rotate(1.8deg);
+      transition: transform 0.2s ease;
+    }
+
+    .polaroid-card:hover {
+      transform: rotate(0deg) scale(1.02);
+    }
+
+    .washi-tape {
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-3deg);
+      width: 48px;
+      height: 14px;
+      background: rgba(230, 57, 70, 0.78);
+      border-radius: 3px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    }
+
+    .emoji-sticker-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+      border: 1.5px solid #C8DFC2;
+      border-radius: 999px;
+      box-shadow: 0 2px 0 #C8DFC2;
+      user-select: none;
+    }
+
+    /* Thanh lọc nhóm (Category Pills) */
+    .cat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      background-color: #F4F9F1;
+      color: #2B3A2E;
+      border: 2px solid #C8DFC2;
+      box-shadow: 0 3px 0 #C8DFC2;
+      transition: all 0.15s ease;
+      cursor: pointer;
+    }
+
+    .cat-pill.active {
+      background-color: #4A7C59;
+      color: #FFFFFF;
+      border-color: #365E42;
+      box-shadow: 0 3px 0 #2B4B35;
+    }
+
+    .cat-pill .pill-count {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.08);
+    }
+
+    .color-swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 0 0 1.5px #C8DFC2;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .color-swatch.active {
+      transform: scale(1.2);
+      box-shadow: 0 0 0 2px #E63946;
+    }
+
+    /* Emoji keycap trong màn mở khóa */
+    .emoji-key-btn {
+      background-color: #FFFDF7;
+      border: 2.5px solid #C8DFC2;
+      border-radius: 20px;
+      box-shadow: 0 4px 0 #C8DFC2;
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease, border-color 0.14s ease, opacity 0.2s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .emoji-key-btn:hover:not(:disabled) {
+      transform: translateY(-3px) scale(1.04);
+      border-color: #4A7C59;
+    }
+
+    .emoji-key-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #C8DFC2;
+    }
+
+    .emoji-key-btn:disabled {
+      opacity: 0.32;
+      cursor: default;
+      transform: scale(0.94);
+      box-shadow: none;
+    }
+
+    #snow-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 90;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-peppermint selection:text-white">
+
+  <!-- Canvas Tuyết & Cốm Kẹo Pastel -->
+  <canvas id="snow-canvas"></canvas>
+  <!-- Canvas Pháo Giấy Chúc Mừng Mở Khóa -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- ========================================================= -->
+  <!-- MÀN HÌNH MỞ KHÓA THIỆP: MẬT MÃ HỘI BẠN THÚ & TRÁI CÂY     -->
+  <!-- ========================================================= -->
+  <div id="unlock-overlay" class="hidden fixed inset-0 z-[70] bg-vanilla/95 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto transition-opacity duration-500">
+    <!-- Nút Bỏ qua mở khóa ở góc trên bên phải -->
+    <button id="skip-unlock-btn" type="button" class="fixed top-4 right-4 z-[80] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/95 hover:bg-avocadoLight border-2 border-avocadoMedium text-xs font-candy font-bold text-forestText/80 hover:text-avocadoDark shadow-[0_3px_0_#C8DFC2] active:translate-y-0.5 transition">
+      <span>Bỏ qua mở khóa</span>
+      <span>➔</span>
+    </button>
+
+    <div id="unlock-card-box" class="w-full max-w-2xl my-auto">
+      <div class="candy-border-box">
+        <div class="bg-vanilla rounded-[22px] p-5 sm:p-7 relative overflow-hidden">
+          <!-- Trang trí góc -->
+          <div class="absolute top-3 left-4 text-lg opacity-70 select-none">🎄</div>
+          <div class="absolute bottom-3 right-4 text-lg opacity-70 select-none">🍬</div>
+
+          <div class="text-center mb-4">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-peppermint text-white font-mono text-[10px] sm:text-xs font-bold tracking-wider mb-2">
+              <span>🔐 CỔNG VÀO TIỆM BƠ GIÁNG SINH</span>
+            </div>
+            <h2 class="font-candy font-bold text-xl sm:text-2xl text-avocadoDark">
+              Mật mã của Những Giấc mơ tuyệt đẹp
+            </h2>
+            <p class="text-xs sm:text-sm text-forestText/80 mt-1 max-w-lg mx-auto leading-relaxed">
+              Xếp hàng cho <strong>13 bạn nhỏ</strong> ở xử sở thần tiên <span class="text-base">🥑</span> <br>
+              để cùng bước đến tiệm Bơ Giáng Sinh nhé!
+            </p>
+          </div>
+
+          <!-- Thanh trạng thái & Lời bình vui -->
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-avocadoLight/90 border border-avocadoMedium rounded-2xl px-3.5 py-2.5 mb-4">
+            <div class="flex items-center gap-2 min-w-0">
+              <span id="unlock-clue-icon" class="text-lg shrink-0">🥑</span>
+              <p id="unlock-clue-text" class="text-xs font-semibold text-forestText truncate">
+                Gợi ý đầu tiên: Đội trưởng hội bạn màu xanh lá xuất phát trước tiên!
+              </p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="font-mono text-xs font-bold text-peppermint bg-white px-2.5 py-0.5 rounded-full border border-avocadoMedium">
+                <span id="unlock-progress-count">0</span>/13
+              </span>
+              <button id="unlock-hint-btn" type="button" class="px-2.5 py-1 rounded-full bg-caramel/25 hover:bg-caramel/40 border border-caramel text-[11px] font-candy font-bold text-forestText transition" title="Nháy sáng nhân vật tiếp theo">
+                Gợi ý nhẹ 💡
+              </button>
+            </div>
+          </div>
+
+          <!-- 13 Ô Trống Đánh Số (1 -> 13) -->
+          <div class="bg-avocadoLight/60 border-2 border-dashed border-avocadoMedium rounded-2xl p-3 sm:p-4 mb-4">
+            <div id="unlock-slots-grid" class="grid grid-cols-5 sm:grid-cols-7 gap-2 sm:gap-2.5 justify-items-center">
+              <!-- Render 13 ô bằng JS -->
+            </div>
+          </div>
+
+          <!-- Bàn phím 13 Emoji đã xáo trộn -->
+          <div>
+            <div class="text-center text-[11px] font-candy font-bold text-avocadoDark/80 mb-2">
+              👇 Bấm chọn lần lượt từng cư dân bên dưới:
+            </div>
+            <div id="unlock-shuffled-grid" class="grid grid-cols-5 sm:grid-cols-7 gap-2 sm:gap-2.5 justify-items-center">
+              <!-- Render 13 nút emoji bằng JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Thanh điều hướng trên cùng (Trải rộng toàn màn hình) -->
+  <header class="sticky top-0 z-50 w-full bg-vanilla/95 backdrop-blur-md border-b-2 border-avocadoMedium/70">
+    <div class="candy-stripe-bar"></div>
+    <div class="w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-avocadoLight border-2 border-avocadoMedium text-base">🥑</span>
+        <span class="font-candy font-bold text-avocadoDark text-sm sm:text-base">Tiệm Bơ Giáng Sinh</span>
+        <span class="hidden sm:inline-block px-2.5 py-0.5 rounded-full bg-avocadoLight border border-avocadoMedium font-mono text-[11px] font-bold text-avocadoDark">
+          Đã chọn: <span id="header-count">0</span> chặng
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="replay-unlock-btn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-avocadoLight hover:bg-avocadoMedium/40 border-2 border-avocadoMedium text-xs font-candy font-bold text-avocadoDark shadow-[0_2px_0_#C8DFC2] active:translate-y-0.5 transition" title="Mở thử minigame mật mã">
+          <span>🔒 Chơi lại Mật Mã</span>
+        </button>
+        <a href="#right-card-column" class="lg:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-peppermint text-white text-xs font-candy font-bold shadow-[0_2px_0_#B52A36]">
+          <span>💌 Xem Thiệp &amp; Hí hoáy</span>
+        </a>
+        <button id="toggle-snow-btn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white border-2 border-avocadoMedium text-xs font-semibold text-forestText shadow-[0_2px_0_#C8DFC2] active:translate-y-0.5 transition" title="Bật/tắt tuyết rơi">
+          <span id="snow-icon">❄️</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER: TRẢI RỘNG TOÀN MÀN HÌNH, CHIA ĐÔI TỶ LỆ ~6:4 (7 CỘT TRÁI : 5 CỘT PHẢI) -->
+  <main class="relative z-10 w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-20">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 xl:gap-8 items-start">
+
+      <!-- ========================================================= -->
+      <!-- CỘT TRÁI (TỶ LỆ 6 - lg:col-span-7): ĐỊA ĐIỂM & CHẶNG       -->
+      <!-- ========================================================= -->
+      <div id="left-places-column" class="lg:col-span-7 space-y-6">
+
+        <!-- 1. THIỆP MỞ ĐẦU (HERO) -->
+        <section class="text-center py-6 px-5 sm:px-7 bg-avocadoLight/85 border-2 border-avocadoMedium rounded-[28px] shadow-[0_6px_0_#C8DFC2] relative overflow-hidden">
+          <div class="absolute top-3 left-4 text-xl opacity-75 select-none">🍬</div>
+          <div class="absolute top-3 right-4 text-xl opacity-75 select-none">✨</div>
+          <div class="absolute bottom-3 left-5 text-lg opacity-65 select-none">🎄</div>
+          <div class="absolute bottom-3 right-5 text-lg opacity-65 select-none">🍪</div>
+
+          <!-- Linh vật Bơ Noel SVG -->
+          <div class="flex justify-center mb-2.5">
+            <div class="avo-mascot-float inline-block">
+              <svg width="96" height="106" viewBox="0 0 140 155" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Quả Bơ Giáng Sinh">
+                <ellipse cx="70" cy="144" rx="34" ry="7" fill="#C8DFC2" opacity="0.75"/>
+                <path d="M56 130V140C56 142 53 143 51 143" stroke="#2B3A2E" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M84 130V140C84 142 87 143 89 143" stroke="#2B3A2E" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M70 34C48 34 33 62 33 93C33 118 49 133 70 133C91 133 107 118 107 93C107 62 92 34 70 34Z" fill="#4A7C59" stroke="#2B3A2E" stroke-width="3.5"/>
+                <path d="M70 41C53 41 40 65 40 92C40 113 53 126 70 126C87 126 100 113 100 92C100 65 87 41 70 41Z" fill="#DCEFD2"/>
+                <circle cx="70" cy="99" r="17" fill="#D4A373" stroke="#2B3A2E" stroke-width="3"/>
+                <path d="M63 92C65 89 69 88 72 89" stroke="#FFFDF7" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M44 74C54 79 86 79 96 74L94 83C83 87 57 87 46 83L44 74Z" fill="#E63946" stroke="#2B3A2E" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="M55 76L53 84M68 77L66 85M81 76L79 84" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+                <path d="M84 82L91 96L82 98L77 84" fill="#E63946" stroke="#2B3A2E" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="M80 90L88 89" stroke="#FFFFFF" stroke-width="2.5"/>
+                <circle cx="58" cy="61" r="3.5" fill="#2B3A2E"/>
+                <circle cx="82" cy="61" r="3.5" fill="#2B3A2E"/>
+                <circle cx="59" cy="59.8" r="1.2" fill="#FFFFFF"/>
+                <circle cx="83" cy="59.8" r="1.2" fill="#FFFFFF"/>
+                <ellipse cx="50" cy="66" rx="4.5" ry="2.8" fill="#F28482" opacity="0.8"/>
+                <ellipse cx="90" cy="66" rx="4.5" ry="2.8" fill="#F28482" opacity="0.8"/>
+                <path d="M66 64C67.5 66.5 69.5 66.5 70 64.5C70.5 66.5 72.5 66.5 74 64" stroke="#2B3A2E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M35 86C26 83 22 76 25 71" stroke="#2B3A2E" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M105 86C114 84 118 78 115 72" stroke="#2B3A2E" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M47 41C48 22 65 11 85 16C96 19 104 28 106 37C95 32 86 35 85 40C72 37 58 38 47 41Z" fill="#E63946" stroke="#2B3A2E" stroke-width="3" stroke-linejoin="round"/>
+                <rect x="44" y="36" width="46" height="10" rx="5" fill="#FFFFFF" stroke="#2B3A2E" stroke-width="2.8"/>
+                <circle cx="107" cy="39" r="7" fill="#FFFFFF" stroke="#2B3A2E" stroke-width="2.8"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border-2 border-caramel/60 text-[11px] font-mono font-bold text-avocadoDark mb-2">
+            <span>🎄 TRÒ CHƠI GHÉP HÌNH GIÁNG SINH CÙNG EMBERR</span>
+          </div>
+
+          <h1 class="font-candy font-bold text-xl sm:text-2xl text-avocadoDark leading-snug mb-2">
+            For the First Christmas of us <br>
+            <span class="text-peppermint">Đón Giáng sinh cùng Babybow</span>
+          </h1>
+
+          <p class="max-w-xl mx-auto text-xs sm:text-sm text-forestText/85 leading-relaxed mb-4">
+            Bơ chọn các trải nghiệm ở cột bên trái này — tấm <strong>Thiệp Mời</strong> bên phải sẽ tự động cập nhật ngay lập tức, kèm <strong>Túi Mù Lời Chúc</strong> và <strong>Góc Hí Hoáy</strong> để Bơ trang trí!
+          </p>
+
+          <!-- Nút chuyển nhanh Thời tiết ngay tại Hero -->
+          <div class="flex flex-wrap items-center justify-center gap-2 mb-4">
+            <div class="inline-flex items-center gap-1.5 bg-white/90 px-2.5 py-1.5 rounded-full border border-avocadoMedium" id="hero-weather-group">
+              <button type="button" data-weather="sunny" class="candy-pill-toggle active px-3 py-1 text-xs font-bold">
+                ☀️ Ngày trời đẹp
+              </button>
+              <button type="button" data-weather="rainy" class="candy-pill-toggle px-3 py-1 text-xs font-bold">
+                🌧️ Ngày trời mưa
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-2.5">
+            <a href="#explorer-section" class="candy-btn-red inline-flex items-center gap-2 px-4 py-2 font-candy font-bold text-xs sm:text-sm">
+              <span>Chọn địa điểm ngay</span>
+              <span>👇</span>
+            </a>
+            <button id="avo-auto-plan-btn" type="button" class="candy-btn-green inline-flex items-center gap-2 px-4 py-2 font-candy font-bold text-xs sm:text-sm">
+              <span>🎲 Random cùng xúc xắc Bơ </span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 2. BƯỚC 1: CHỌN CÁC NHÓM HOẠT ĐỘNG MUỐN ĐI -->
+        <section id="explorer-section" class="scroll-mt-20">
+          <div class="bg-white/95 border-2 border-avocadoMedium rounded-[26px] p-5 shadow-[0_5px_0_#C8DFC2]">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-peppermint text-white font-mono text-[10px] font-bold tracking-wider mb-1">
+                  BƯỚC 1 • CHỌN GU TRẢI NGHIỆM
+                </span>
+                <h2 class="font-candy font-bold text-lg sm:text-xl text-avocadoDark">
+                  Ngày Giáng sinh Bơ muốn đi những nhóm hoạt động nào?
+                </h2>
+                <p class="text-xs text-forestText/75 mt-0.5">
+                  Tích chọn 1 hoặc nhiều nhóm bên dưới — danh sách gợi ý chi tiết sẽ tự động mở ra ngay bên dưới nhé!
+                </p>
+              </div>
+              <button id="select-all-cats-btn" type="button" class="text-xs font-candy font-bold text-avocadoDark underline hover:text-peppermint transition">
+                Chọn tất cả nhóm
+              </button>
+            </div>
+
+            <!-- Lưới chọn các nhóm hoạt động -->
+            <div id="category-selector-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-3">
+              <!-- Render bằng JS -->
+            </div>
+          </div>
+
+          <!-- BƯỚC 2: XỔ RA LIST GỢI Ý CỦA CÁC NHÓM ĐÃ CHỌN -->
+          <div id="step2-venues-wrapper" class="mt-5">
+            <!-- Render bằng JS -->
+          </div>
+        </section>
+
+        <!-- 3. BẢNG LẮP RÁP CÁC CHẶNG HÀNH TRÌNH -->
+        <section id="itinerary-builder-section" class="scroll-mt-20 bg-white border-2 border-avocadoMedium rounded-[26px] p-5 shadow-[0_5px_0_#C8DFC2]">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b-2 border-dashed border-avocadoMedium">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-caramel/25 text-forestText font-candy font-bold text-xs mb-1">
+                <span>🥑 BƯỚC 3 • SẮP XẾP HÀNH TRÌNH</span>
+              </div>
+              <h2 class="font-candy font-bold text-lg sm:text-xl text-avocadoDark">
+                Các chặng trải nghiệm đã chọn
+              </h2>
+              <p class="text-xs text-forestText/75 mt-0.5">
+                Đổi thứ tự chặng lên/xuống hoặc thêm chặng bí mật.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="add-mystery-stop-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-caramel/20 hover:bg-caramel/35 border-2 border-caramel text-xs font-candy font-bold text-forestText transition">
+                <span>🎁 + Chặng bí mật</span>
+              </button>
+              <button id="reshuffle-plan-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-avocadoLight hover:bg-avocadoMedium/40 border-2 border-avocadoMedium text-xs font-candy font-bold text-avocadoDark transition">
+                <span>🎲 Đổi bộ 4 chặng</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Tùy chọn giờ xuất phát -->
+          <div class="mt-4 mb-3 flex flex-wrap items-center justify-between gap-2 bg-avocadoLight/60 p-3 rounded-2xl border border-avocadoMedium/70">
+            <span class="text-xs font-bold text-avocadoDark">⏰ Khung giờ xuất phát:</span>
+            <div class="flex flex-wrap gap-2" id="time-pref-group">
+              <button type="button" data-time="15:30" class="candy-pill-toggle active px-3 py-1 text-xs font-bold">
+                🌤️ Từ chiều (15:30)
+              </button>
+              <button type="button" data-time="18:30" class="candy-pill-toggle px-3 py-1 text-xs font-bold">
+                🌙 Buổi tối (18:30)
+              </button>
+            </div>
+          </div>
+
+          <!-- Tùy chọn thời tiết -->
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-2 bg-avocadoLight/60 p-3 rounded-2xl border border-avocadoMedium/70">
+            <div>
+              <span class="text-xs font-bold text-avocadoDark">🌦️ Dự báo thời tiết:</span>
+              <p id="weather-hint-text" class="text-[11px] text-forestText/70 mt-0.5">Trời đẹp — mở toàn bộ trải nghiệm trong nhà &amp; ngoài trời.</p>
+            </div>
+            <div class="flex flex-wrap gap-2" id="weather-pref-group">
+              <button type="button" data-weather="sunny" class="candy-pill-toggle active px-3 py-1 text-xs font-bold">
+                ☀️ Ngày trời đẹp
+              </button>
+              <button type="button" data-weather="rainy" class="candy-pill-toggle px-3 py-1 text-xs font-bold">
+                🌧️ Ngày trời mưa
+              </button>
+            </div>
+          </div>
+
+          <!-- Danh sách các chặng đã ghép -->
+          <div id="selected-stages-list" class="space-y-2.5">
+            <!-- Render bằng JS -->
+          </div>
+
+          <!-- Ghi chú nhỏ -->
+          <div class="mt-4 pt-3 border-t border-dashed border-avocadoMedium">
+            <label for="custom-note" class="flex items-center gap-1.5 font-candy font-bold text-xs sm:text-sm text-avocadoDark mb-1.5">
+              <span>🍪</span>
+              <span>Ghi chú nhỏ hoặc món muốn thử thêm (Không bắt buộc):</span>
+            </label>
+            <input id="custom-note" type="text" placeholder="Ví dụ: Thích uống cacao nóng, ưu tiên chỗ dễ gửi xe..." class="w-full rounded-full bg-avocadoLight/70 border-2 border-avocadoMedium px-4 py-2 text-xs sm:text-sm text-forestText placeholder:text-forestText/45 focus:outline-none focus:border-avocadoDark transition">
+          </div>
+        </section>
+
+      </div>
+      <!-- END CỘT TRÁI (6 PHẦN) -->
+
+      <!-- ========================================================= -->
+      <!-- CỘT PHẢI (TỶ LỆ 4 - lg:col-span-5): THIỆP MỜI, TÚI MÙ & HÍ HOÁY -->
+      <!-- ========================================================= -->
+      <aside id="right-card-column" class="lg:col-span-5 lg:sticky lg:top-[68px] lg:max-h-[calc(100vh-84px)] lg:overflow-y-auto lg:pr-1 space-y-5 scroll-mt-20">
+
+        <!-- 1. TẤM VÉ GIÁNG SINH (THIỆP MỜI POSTCARD + 13 CƯ DÂN EMOJI) -->
+        <section id="ticket-section">
+          <div class="candy-border-box">
+            <div class="bg-vanilla rounded-[22px] p-4 sm:p-5 relative overflow-hidden">
+
+              <!-- DẢI DIỄU HÀNH 5 CƯ DÂN ĐẦU ĐOÀN (1 -> 5) Ở ĐỈNH THIỆP -->
+              <div class="flex items-center justify-between gap-1 px-2 py-1.5 mb-3 rounded-2xl bg-avocadoLight/90 border border-avocadoMedium/80">
+                <div class="flex items-center gap-1.5">
+                  <span class="emoji-sticker-badge w-6 h-6 text-xs" title="1. Bơ Trưởng Đoàn">🥑</span>
+                  <span class="emoji-sticker-badge w-6 h-6 text-xs" title="2. Chuối Vàng">🍌</span>
+                  <span class="emoji-sticker-badge w-6 h-6 text-xs" title="3. Cừu Bông">🐑</span>
+                  <span class="emoji-sticker-badge w-6 h-6 text-xs" title="4. Gà Con">🐤</span>
+                  <span class="emoji-sticker-badge w-6 h-6 text-xs" title="5. Mèo Tinh Nghịch">😼</span>
+                </div>
+                <span class="font-mono text-[9px] font-bold text-avocadoDark tracking-wider uppercase">
+                  ✨ Hội Bạn Thần Tiên • 13 Cư Dân
+                </span>
+              </div>
+
+              <!-- TIÊU ĐỀ + MÃ VÉ -->
+              <div class="flex items-start justify-between gap-2 pb-3">
+                <div class="min-w-0">
+                  <div class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-peppermint text-white font-mono text-[9px] font-bold tracking-wider mb-1">
+                    <span>🎄 POSTCARD FOR BƠ • CHRISTMAS 2026</span>
+                  </div>
+                  <h2 class="font-candy font-bold text-lg sm:text-xl text-avocadoDark leading-tight">
+                    Thiệp Mời Bơ Đi Chơi Giáng Sinh
+                  </h2>
+                </div>
+
+                <div class="bg-avocadoLight px-2.5 py-1.5 rounded-2xl border-2 border-avocadoMedium text-right shrink-0 shadow-[0_2px_0_#C8DFC2]">
+                  <div class="text-[8px] font-mono font-bold uppercase text-forestText/60">MÃ THIỆP</div>
+                  <div id="ticket-code" class="font-mono font-bold text-xs text-peppermint">AVO-25</div>
+                </div>
+              </div>
+
+              <!-- KHỐI BƯU THIẾP 2 CỘT: (TRÁI: LỜI MỜI + LỜI CHÚC TÚI MÙ | PHẢI: POLAROID TRANH BƠ VẼ) -->
+              <div class="grid grid-cols-12 gap-3 items-stretch mb-3">
+                <!-- Cột trái (7/12): Lời mời + Lời chúc Túi Mù ngay phía trên -->
+                <div class="col-span-7 flex flex-col justify-between gap-2">
+                  <div class="p-2.5 rounded-2xl bg-avocadoLight/90 border border-avocadoMedium">
+                    <p class="text-[11px] sm:text-xs text-forestText leading-relaxed">
+                      Gửi <strong>Bơ thương mến</strong> 🥑 <br> Giáng Sinh đến ruiiii, anh có thể mong mình mặc ấm rùi cùng đón giáng sinh với nhau honggg ✨
+                    </p>
+                  </div>
+
+                  <!-- Ô Lời chúc Túi Mù đặt nổi bật ngay nửa trên thiệp -->
+                  <div id="ticket-wish-box" class="p-2.5 rounded-2xl bg-[#FFF4F4] border-2 border-dashed border-peppermint/65 relative flex-1 flex flex-col justify-center">
+                    <div class="flex items-center justify-between gap-1 mb-0.5">
+                      <span class="text-[9px] font-mono font-bold text-peppermint">🧧 LỜI CHÚC TỪ GIẤC MƠ:</span>
+                      <span class="text-xs select-none" title="6. Chuột Nhắt">🐁</span>
+                    </div>
+                    <p id="ticket-wish-text" class="text-[11px] sm:text-xs font-semibold text-forestText leading-snug whitespace-pre-line">
+                      "Đông về gió lạnh ngoài hiên&#10;Chúc Bơ ấm áp, bình yên tháng ngày."
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Cột phải (5/12): Khung ảnh Polaroid Tranh vẽ của Bơ ngay dưới Mã vé -->
+                <div class="col-span-5 flex flex-col">
+                  <div id="ticket-doodle-box" class="polaroid-card relative flex-1 flex flex-col justify-between">
+                    <div class="washi-tape"></div>
+                    <div class="mt-1.5 rounded-xl border border-dashed border-avocadoMedium bg-[#FFFDF7] overflow-hidden flex items-center justify-center min-h-[96px]">
+                      <img id="ticket-doodle-preview" alt="Hình vẽ của Bơ" class="hidden w-full h-24 object-contain">
+                      <div id="ticket-doodle-empty" class="text-center p-2">
+                        <div class="text-2xl mb-0.5">🥑🎨</div>
+                        <div class="text-[9px] font-candy font-bold text-forestText/55 leading-tight">
+                          Góc ký tên &amp; vẽ của Bơ
+                        </div>
+                      </div>
+                    </div>
+                    <div class="mt-1.5 flex items-center justify-between px-0.5">
+                      <span class="text-[9px] font-candy font-bold text-avocadoDark">🎨 Nét vẽ Bơ</span>
+                      <span class="text-xs select-none" title="7. Cherry Đôi">🍒</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Dải thông tin thời gian, thời tiết, số điểm dừng -->
+              <div class="flex flex-wrap items-center gap-1.5 text-[10px] sm:text-[11px] font-semibold text-avocadoDark">
+                <span id="ticket-time-badge" class="inline-block px-2.5 py-0.5 rounded-full bg-avocadoLight border border-avocadoMedium">⏰ 15:30</span>
+                <span id="ticket-weather-badge" class="inline-block px-2.5 py-0.5 rounded-full bg-avocadoLight border border-avocadoMedium">☀️ Trời đẹp</span>
+                <span id="ticket-count-badge" class="inline-block px-2.5 py-0.5 rounded-full bg-avocadoLight border border-avocadoMedium">📍 0 điểm dừng</span>
+              </div>
+
+              <!-- Đường xé vé có gắn sticker 🍅 🥚 🌸 -->
+              <div class="relative my-3.5">
+                <div class="ticket-divider !my-0"></div>
+                <div class="absolute -top-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-vanilla px-2.5 py-0.5 rounded-full border border-caramel/60 text-xs shadow-sm select-none">
+                  <span title="8. Cà Chua">🍅</span>
+                  <span title="9. Trứng Gà">🥚</span>
+                  <span title="10. Hoa Anh Đào">🌸</span>
+                </div>
+              </div>
+
+              <!-- Danh sách các chặng trên thiệp mời dạng Timeline -->
+              <div id="ticket-items-list" class="space-y-2.5">
+                <!-- Render bằng JS -->
+              </div>
+
+              <!-- Cụm 2 thẻ đáy: Dự đoán quà bí mật & Nhắn nhủ thêm -->
+              <div id="ticket-bottom-extras" class="hidden mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div id="ticket-gift-guess-box" class="hidden p-2.5 rounded-2xl bg-[#F4F9F1] border-2 border-dashed border-avocadoDark/60">
+                  <div class="text-[9px] font-mono font-bold text-avocadoDark mb-0.5">🎁 DỰ ĐOÁN QUÀ BÍ MẬT:</div>
+                  <p id="ticket-gift-guess-text" class="text-xs font-bold text-peppermint leading-snug"></p>
+                </div>
+
+                <div id="ticket-note-box" class="hidden p-2.5 rounded-2xl bg-caramel/15 border border-caramel/60">
+                  <div class="text-[9px] font-mono font-bold text-avocadoDark mb-0.5">🍪 NHẮN NHỦ CỦA BƠ:</div>
+                  <p id="ticket-note-text" class="text-xs text-forestText leading-snug whitespace-pre-line"></p>
+                </div>
+              </div>
+
+              <!-- Chân thiệp: Bộ 3 chốt sổ (11 -> 13: Kỳ Lân, Chim Xanh, Heo Hồng) -->
+              <div class="mt-4 pt-2.5 border-t border-dashed border-avocadoMedium flex items-center justify-between gap-2 text-[10px] font-mono text-forestText/65">
+                <span>TIỆM BƠ GIÁNG SINH • HÀ NỘI</span>
+                <div class="flex items-center gap-1">
+                  <span class="emoji-sticker-badge w-5 h-5 text-[11px]" title="11. Kỳ Lân">🦄</span>
+                  <span class="emoji-sticker-badge w-5 h-5 text-[11px]" title="12. Chim Xanh">🐦</span>
+                  <span class="emoji-sticker-badge w-5 h-5 text-[11px]" title="13. Heo Hồng">🐖</span>
+                  <span class="ml-1 font-bold text-peppermint">MERRY XMAS!</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Nút xuất ảnh PNG & Copy Text -->
+          <div class="mt-3.5 flex flex-wrap items-center justify-center gap-2">
+            <button id="download-png-btn" type="button" class="candy-btn-red inline-flex items-center gap-1.5 px-4 py-2 text-xs font-candy font-bold">
+              <span>📸 Tải ảnh Vé (PNG)</span>
+            </button>
+
+            <button id="copy-text-btn" type="button" class="candy-btn-green inline-flex items-center gap-1.5 px-4 py-2 text-xs font-candy font-bold">
+              <span>📋 Sao chép lịch trình</span>
+            </button>
+
+            <button id="reset-all-btn" type="button" class="inline-flex items-center gap-1 px-3 py-2 rounded-full bg-white border-2 border-avocadoMedium text-xs font-candy font-bold text-forestText shadow-[0_3px_0_#C8DFC2] hover:bg-avocadoLight active:translate-y-0.5 transition">
+              <span>🔄 Chọn lại</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 2. TÚI MÙ LỜI CHÚC GIÁNG SINH -->
+        <section class="bg-white border-2 border-avocadoMedium rounded-[26px] p-4 sm:p-5 shadow-[0_5px_0_#C8DFC2]">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-peppermint text-white font-mono text-[10px] font-bold tracking-wider mb-1">
+            🎁 BLIND BAG • BÓC TÚI MÙ
+          </span>
+          <h2 class="font-candy font-bold text-lg text-avocadoDark">
+            Túi Mù Lời Chúc Giáng Sinh
+          </h2>
+          <p class="text-xs text-forestText/75 mt-0.5 mb-3">
+            Bấm bốc 1 túi mù bí mật — lời chúc bốc được sẽ tự động đính lên thiệp mời phía trên!
+          </p>
+
+          <!-- Khu vực bốc túi mù -->
+          <div id="blind-bag-stage" class="text-center p-3.5 rounded-2xl bg-avocadoLight/80 border-2 border-dashed border-caramel">
+            <button id="open-blind-bag-btn" type="button" class="blind-bag-btn candy-btn-red inline-flex items-center gap-2 px-4 py-2.5 font-candy font-bold text-xs sm:text-sm">
+              <span class="text-base">🧧</span>
+              <span>Bóc 1 Túi Mù Lời Chúc</span>
+            </button>
+            <p class="text-[11px] text-forestText/65 mt-1.5">
+              Mở xong túi mù đầu tiên, Bơ có thể xem toàn bộ các lời chúc khác!
+            </p>
+          </div>
+
+          <!-- Kết quả lời chúc đã bốc -->
+          <div id="unboxed-wish-card" class="hidden p-3 rounded-2xl bg-[#FFF6F6] border-2 border-peppermint/60">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-[10px] font-mono font-bold text-peppermint">✨ LỜI CHÚC ĐÃ ĐÍNH LÊN THIỆP:</span>
+              <button id="re-pick-wish-btn" type="button" class="text-[11px] font-bold text-avocadoDark underline hover:text-peppermint">
+                Bốc túi khác
+              </button>
+            </div>
+            <p id="current-wish-text" class="text-xs font-medium text-forestText leading-relaxed whitespace-pre-line"></p>
+          </div>
+
+          <!-- Danh sách toàn bộ lời chúc (Mở khóa sau khi bốc túi mù) -->
+          <div id="all-wishes-drawer" class="hidden mt-3 pt-2.5 border-t border-dashed border-avocadoMedium">
+            <button id="toggle-all-wishes-btn" type="button" class="w-full flex items-center justify-between text-xs font-candy font-bold text-avocadoDark hover:text-peppermint transition py-1">
+              <span>📜 Xem các lời chúc khác đã chuẩn bị sẵn (6)</span>
+              <span id="wishes-arrow">▼</span>
+            </button>
+            <div id="all-wishes-list" class="hidden mt-2 space-y-2 max-h-44 overflow-y-auto pr-1">
+              <!-- Render bằng JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- 2.5. GIẢI ĐỐ 4 MANH MỐI QUÀ BÍ MẬT -->
+        <section id="gift-riddle-section" class="bg-white border-2 border-avocadoMedium rounded-[26px] p-4 sm:p-5 shadow-[0_5px_0_#C8DFC2]">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-caramel text-white font-mono text-[10px] font-bold tracking-wider">
+              🧩 MYSTERY GIFT • 4 MANH MỐI
+            </span>
+            <span class="font-mono text-[11px] font-bold text-avocadoDark bg-avocadoLight px-2.5 py-0.5 rounded-full border border-avocadoMedium">
+              Đã mở: <span id="riddle-unlocked-count">0</span>/4 câu thơ
+            </span>
+          </div>
+          <h2 class="font-candy font-bold text-lg text-avocadoDark">
+            Giải Đố 4 Manh Mối Quà Bí Mật
+          </h2>
+          <p class="text-xs text-forestText/75 mt-0.5 mb-3">
+            Trả lời lần lượt 4 câu hỏi nhỏ để mở khóa trọn vẹn bài thơ lục bát bật mí món quà Giáng sinh nhé!
+          </p>
+
+          <!-- Khung hiển thị 4 câu thơ lục bát -->
+          <div class="p-3.5 rounded-2xl bg-avocadoLight/85 border-2 border-dashed border-avocadoMedium mb-3.5">
+            <div class="text-[10px] font-mono font-bold text-avocadoDark uppercase tracking-wider mb-1.5">
+              📜 Bài thơ manh mối món quà:
+            </div>
+            <div id="riddle-poem-lines" class="space-y-1.5 text-xs sm:text-sm font-candy">
+              <!-- Render 4 câu thơ bằng JS -->
+            </div>
+          </div>
+
+          <!-- Khu vực câu hỏi tương tác hiện tại -->
+          <div id="riddle-question-box" class="p-3.5 rounded-2xl bg-[#FFFDF7] border-2 border-avocadoMedium">
+            <!-- Render câu hỏi 1 -> 4 bằng JS -->
+          </div>
+
+          <!-- Ô để Bơ điền thử dự đoán món quà & đính lên thiệp -->
+          <div id="gift-guess-wrapper" class="mt-3.5 p-3 rounded-2xl bg-[#FFF6F6] border-2 border-peppermint/40">
+            <label for="gift-guess-input" class="flex items-center justify-between gap-1 font-candy font-bold text-xs text-peppermint mb-1.5">
+              <span>🎁 Bơ đoán thử món quà bí mật này là gì nào?</span>
+              <span id="gift-guess-status-badge" class="text-[10px] font-mono text-avocadoDark">Tự đính lên thiệp</span>
+            </label>
+            <input id="gift-guess-input" type="text" placeholder="Nhập dự đoán của Bơ vào đây để lưu lên thiệp..." class="w-full rounded-full bg-white border-2 border-peppermint/40 px-3.5 py-2 text-xs text-forestText placeholder:text-forestText/45 focus:outline-none focus:border-peppermint transition">
+          </div>
+        </section>
+
+        <!-- 3. GÓC HÍ HOÁY (MINI WHITEBOARD CANVAS) -->
+        <section class="bg-white border-2 border-avocadoMedium rounded-[26px] p-4 sm:p-5 shadow-[0_5px_0_#C8DFC2]">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-avocadoDark text-white font-mono text-[10px] font-bold tracking-wider">
+              🎨 GÓC HÍ HOÁY
+            </span>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer text-[11px] font-bold text-avocadoDark select-none">
+              <input id="attach-doodle-checkbox" type="checkbox" checked class="accent-peppermint w-3.5 h-3.5 rounded">
+              <span>Đính lên thiệp ✨</span>
+            </label>
+          </div>
+          <h2 class="font-candy font-bold text-lg text-avocadoDark">
+            Bảng Vẽ Nhỏ Của Bơ
+          </h2>
+          <p class="text-xs text-forestText/75 mt-0.5 mb-2.5">
+            Kẻ một đường thẳng bằng chuột, hoặc vẽ khu vườn của bơ — nét vẽ sẽ hiện ngay trong khung Polaroid trên thiệp!
+          </p>
+
+          <!-- Thanh công cụ vẽ kiểu Whiteboard -->
+          <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2 bg-avocadoLight/80 p-2 rounded-2xl border border-avocadoMedium">
+            <!-- Bảng màu cơ bản -->
+            <div class="flex items-center gap-1.5" id="doodle-colors">
+              <button type="button" data-color="#2B3A2E" class="color-swatch active" style="background-color: #2B3A2E;" title="Xanh than"></button>
+              <button type="button" data-color="#E63946" class="color-swatch" style="background-color: #E63946;" title="Đỏ Noel"></button>
+              <button type="button" data-color="#4A7C59" class="color-swatch" style="background-color: #4A7C59;" title="Xanh bơ"></button>
+              <button type="button" data-color="#D4A373" class="color-swatch" style="background-color: #D4A373;" title="Nâu bánh gừng"></button>
+              <button type="button" data-color="#3B82F6" class="color-swatch" style="background-color: #3B82F6;" title="Xanh tuyết"></button>
+              <button type="button" data-color="#FFFDF7" class="color-swatch" style="background-color: #FFFDF7; border-color: #C8DFC2;" title="Tẩy"></button>
+            </div>
+
+            <!-- Nét bút & Xóa -->
+            <div class="flex items-center gap-1">
+              <button type="button" data-size="3" class="brush-size-btn px-2 py-0.5 rounded-full bg-avocadoDark text-white text-[10px] font-bold">Mảnh</button>
+              <button type="button" data-size="6" class="brush-size-btn px-2 py-0.5 rounded-full bg-white text-forestText border border-avocadoMedium text-[10px] font-bold">Vừa</button>
+              <button type="button" data-size="11" class="brush-size-btn px-2 py-0.5 rounded-full bg-white text-forestText border border-avocadoMedium text-[10px] font-bold">To</button>
+              <button id="clear-doodle-btn" type="button" class="ml-0.5 px-2 py-0.5 rounded-full bg-white hover:bg-peppermint hover:text-white border border-peppermint/50 text-peppermint text-[10px] font-bold transition" title="Xóa bảng vẽ">
+                Xóa
+              </button>
+            </div>
+          </div>
+
+          <!-- Khung Canvas vẽ -->
+          <div class="relative rounded-2xl border-2 border-dashed border-avocadoMedium bg-[#FFFDF7] overflow-hidden">
+            <canvas id="doodle-canvas" width="420" height="170" class="w-full h-[155px] block"></canvas>
+            <div id="doodle-placeholder" class="pointer-events-none absolute inset-0 flex items-center justify-center text-xs text-forestText/35 font-candy font-bold">
+              ✏️ Chạm hoặc kéo chuột vào đây để vẽ hí hoáy...
+            </div>
+          </div>
+        </section>
+
+      </aside>
+      <!-- END CỘT PHẢI (4 PHẦN) -->
+
+    </div>
+  </main>
+
+  <!-- Toast Thông báo -->
+  <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+    <div class="flex items-center gap-2 px-5 py-2.5 rounded-full bg-forestText text-white text-xs sm:text-sm font-medium shadow-lg border-2 border-caramel">
+      <span>🥑</span>
+      <span id="toast-message">Đã cập nhật!</span>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // CẤU HÌNH NHANH: BẬT / TẮT MÀN MỞ KHÓA MẬT MÃ KHI MỚI VÀO WEB
+    // ==========================================
+    const ENABLE_UNLOCK_ON_LOAD = false;
+
+    // ==========================================
+    // 0. DỮ LIỆU & ÂM THANH MINIGAME MỞ KHÓA MẬT MÃ
+    // ==========================================
+    const UNLOCK_SEQUENCE = [
+      { emoji: '🥑', name: 'Bơ Trưởng Đoàn', clue: 'Mở màn là trái bơ xanh mướt! Tiếp theo là trái cây màu vàng ...' },
+      { emoji: '🍌', name: 'Chuối Vàng', clue: 'Chuẩn luôn! Sau Chuối là một bạn thú bông trắng muốt kêu be be...' },
+      { emoji: '🐑', name: 'Cừu Bông', clue: 'Cừu non đã đội mũ Noel! Tiếp theo là một bé lông vàng chíp chíp...' },
+      { emoji: '🐤', name: 'Gà Con', clue: 'Chíp chíp! Sau Gà Con là một boss mặt hơi nhếch mép tinh nghịch...' },
+      { emoji: '😼', name: 'Mèo Tinh Nghịch', clue: 'Meo meo! Mèo thì hay đi kèm với bạn nhỏ dài đuôi to đầu nào nhỉ?' },
+      { emoji: '🐁', name: 'Chuột Nhắt', clue: 'Chít chít! Hết hội thú nhỏ rồi, tới cặp đôi trái cây đỏ mọng sinh đôi...' },
+      { emoji: '🍒', name: 'Cherry Đôi', clue: 'Ngọt lịm! Sau Cherry là một quả đỏ tròn xoe hay làm salad...' },
+      { emoji: '🍅', name: 'Cà Chua', clue: 'Đỏ rực rỡ! Kế tiếp là một quả ... đào hoa' },
+      { emoji: '🥚', name: 'Trứng Gà', clue: 'Lăn tròn vào vị trí! Sau Trứng là hữu xạ tự nhiên hương...' },
+      { emoji: '🌸', name: 'Hoa Anh Đào', clue: 'Nở rộ xinh xắn! Tiếp theo là lên cấp với bạn Tốt của toi...' },
+      { emoji: '🦄', name: 'Kỳ Lân', clue: 'Lung linh quá! Sau Kỳ Lân là nửa kia của đôi nhiều mỏ...' },
+      { emoji: '🐦', name: 'Chim Xanh', clue: 'Chỉ còn 1 bước cuối cùng! Chốt sổ biệt danh là bạn màu hồng ủn ỉn...' },
+      { emoji: '🐖', name: 'Heo Hồng', clue: '🎉 Đủ cả 13 cư dân rồi! Đang mở cửa Tiệm Bơ Giáng Sinh...' }
+    ];
+
+    const unlockState = {
+      step: 0,
+      shuffled: [],
+      isUnlocked: !ENABLE_UNLOCK_ON_LOAD
+    };
+
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playChristmasChime(stepIndex) {
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const scaleFreqs = [523.25, 587.33, 659.25, 698.46, 783.99, 880.00, 987.77, 1046.50, 1174.66, 1318.51, 1396.91, 1567.98, 1760.00];
+        const freq = scaleFreqs[stepIndex % scaleFreqs.length];
+
+        const osc1 = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc1.type = 'sine';
+        osc2.type = 'triangle';
+        osc1.frequency.setValueAtTime(freq, now);
+        osc2.frequency.setValueAtTime(freq * 2, now);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.16, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+
+        osc1.connect(gain);
+        osc2.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + 0.46);
+        osc2.stop(now + 0.46);
+      } catch (e) {}
+    }
+
+    function playSoftBoop() {
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(210, now);
+        osc.frequency.exponentialRampToValueAtTime(145, now + 0.18);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.12, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.2);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.21);
+      } catch (e) {}
+    }
+
+    function playVictoryJingle() {
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const notes = [659.25, 659.25, 659.25, 783.99, 1046.50];
+        const times = [0, 0.14, 0.28, 0.44, 0.60];
+        notes.forEach((freq, idx) => {
+          const start = ctx.currentTime + times[idx];
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.exponentialRampToValueAtTime(0.16, start + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.36);
+        });
+      } catch (e) {}
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function initUnlockGame() {
+      unlockState.step = 0;
+      unlockState.isUnlocked = false;
+      unlockState.shuffled = shuffleArray(UNLOCK_SEQUENCE);
+
+      const overlay = document.getElementById('unlock-overlay');
+      overlay.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
+      overlay.classList.add('opacity-100');
+
+      document.getElementById('unlock-clue-icon').textContent = '🥑';
+      document.getElementById('unlock-clue-text').textContent = 'Gợi ý đầu tiên: Đội trưởng hội bạn màu xanh lá xuất phát trước tiên!';
+      renderUnlockBoard();
+    }
+
+    function renderUnlockBoard() {
+      document.getElementById('unlock-progress-count').textContent = unlockState.step;
+
+      const slotsGrid = document.getElementById('unlock-slots-grid');
+      slotsGrid.innerHTML = '';
+      UNLOCK_SEQUENCE.forEach((item, idx) => {
+        const isFilled = idx < unlockState.step;
+        const isCurrent = idx === unlockState.step;
+        const slot = document.createElement('div');
+        slot.className = `relative w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center transition-all ${
+          isFilled
+            ? 'bg-white border-2 border-peppermint shadow-[0_3px_0_#B52A36] animate-pop'
+            : isCurrent
+              ? 'bg-white border-2 border-dashed border-avocadoDark ring-2 ring-avocadoMedium/60'
+              : 'bg-white/65 border-2 border-dashed border-avocadoMedium'
+        }`;
+
+        if (isFilled) {
+          slot.innerHTML = `
+            <span class="text-xl sm:text-2xl select-none">${item.emoji}</span>
+            <svg class="mini-santa-hat" viewBox="0 0 36 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 20C7 8 18 2 29 6C24 8 22 13 23 19L5 20Z" fill="#E63946" stroke="#2B3A2E" stroke-width="2" stroke-linejoin="round"/>
+              <rect x="3" y="18" width="22" height="6" rx="3" fill="#FFFFFF" stroke="#2B3A2E" stroke-width="1.8"/>
+              <circle cx="30" cy="7" r="4" fill="#FFFFFF" stroke="#2B3A2E" stroke-width="1.8"/>
+            </svg>
+          `;
+        } else {
+          slot.innerHTML = `<span class="font-mono text-[11px] font-bold ${isCurrent ? 'text-avocadoDark' : 'text-forestText/35'}">${idx + 1}</span>`;
+        }
+        slotsGrid.appendChild(slot);
+      });
+
+      const shuffledGrid = document.getElementById('unlock-shuffled-grid');
+      shuffledGrid.innerHTML = '';
+      unlockState.shuffled.forEach((item) => {
+        const seqIndex = UNLOCK_SEQUENCE.findIndex(x => x.emoji === item.emoji);
+        const alreadyUsed = seqIndex < unlockState.step;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = alreadyUsed;
+        btn.dataset.emoji = item.emoji;
+        btn.className = 'emoji-key-btn w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center text-xl sm:text-2xl relative';
+        btn.innerHTML = `<span>${item.emoji}</span>`;
+        btn.onclick = () => handleEmojiPick(item.emoji);
+        shuffledGrid.appendChild(btn);
+      });
+    }
+
+    function handleEmojiPick(pickedEmoji) {
+      if (unlockState.isUnlocked) return;
+      const expected = UNLOCK_SEQUENCE[unlockState.step];
+      if (!expected) return;
+
+      if (pickedEmoji === expected.emoji) {
+        playChristmasChime(unlockState.step);
+        document.getElementById('unlock-clue-icon').textContent = expected.emoji;
+        document.getElementById('unlock-clue-text').textContent = expected.clue;
+        unlockState.step += 1;
+        renderUnlockBoard();
+
+        if (unlockState.step >= UNLOCK_SEQUENCE.length) {
+          completeUnlockSuccess();
+        }
+      } else {
+        playSoftBoop();
+        const cardBox = document.getElementById('unlock-card-box');
+        cardBox.classList.remove('animate-shake');
+        void cardBox.offsetWidth;
+        cardBox.classList.add('animate-shake');
+
+        const funnyMsgs = [
+          `Ối, bạn ${pickedEmoji} chưa tới lượt đâu! Đang cần nhân vật số #${unlockState.step + 1} cơ~`,
+          `Suýt trúng rồi! Bấm "Gợi ý nhẹ 💡" nếu Bơ hơi quên thứ tự nhé!`,
+          `Bạn ${pickedEmoji} đang bận gói quà, thử chọn một cư dân khác xem sao!`
+        ];
+        document.getElementById('unlock-clue-icon').textContent = '🤔';
+        document.getElementById('unlock-clue-text').textContent = funnyMsgs[Math.floor(Math.random() * funnyMsgs.length)];
+      }
+    }
+
+    function completeUnlockSuccess(skipped = false) {
+      unlockState.isUnlocked = true;
+      if (!skipped) {
+        playVictoryJingle();
+        launchConfettiBurst();
+      }
+
+      const overlay = document.getElementById('unlock-overlay');
+      setTimeout(() => {
+        overlay.classList.add('opacity-0', 'pointer-events-none');
+        setTimeout(() => {
+          overlay.classList.add('hidden');
+        }, 480);
+        if (!skipped) {
+          showToast('🎉 Mở khóa thành công! Chào mừng Bơ vào Tiệm Bơ Giáng Sinh!');
+        }
+      }, skipped ? 50 : 750);
+    }
+
+    document.getElementById('skip-unlock-btn').addEventListener('click', () => {
+      completeUnlockSuccess(true);
+    });
+
+    document.getElementById('replay-unlock-btn').addEventListener('click', () => {
+      initUnlockGame();
+    });
+
+    document.getElementById('unlock-hint-btn').addEventListener('click', () => {
+      const expected = UNLOCK_SEQUENCE[unlockState.step];
+      if (!expected) return;
+      const targetBtn = document.querySelector(`#unlock-shuffled-grid button[data-emoji="${expected.emoji}"]`);
+      if (targetBtn) {
+        targetBtn.classList.remove('hint-glow');
+        void targetBtn.offsetWidth;
+        targetBtn.classList.add('hint-glow');
+      }
+      document.getElementById('unlock-clue-icon').textContent = '💡';
+      document.getElementById('unlock-clue-text').textContent = `Bật mí nè: Cư dân tiếp theo là ${expected.name} (${expected.emoji})!`;
+    });
+
+    // Hiệu ứng Pháo Giấy Kẹo Ngọt khi mở khóa thành công
+    function launchConfettiBurst() {
+      const cCanvas = document.getElementById('confetti-canvas');
+      const ctx = cCanvas.getContext('2d');
+      cCanvas.width = window.innerWidth;
+      cCanvas.height = window.innerHeight;
+
+      const palette = ['#E63946', '#4A7C59', '#D4A373', '#F4A261', '#2A9D8F', '#FFB703'];
+      const pieces = [];
+      for (let i = 0; i < 130; i++) {
+        pieces.push({
+          x: cCanvas.width / 2 + (Math.random() - 0.5) * 260,
+          y: cCanvas.height / 2 - 40,
+          vx: (Math.random() - 0.5) * 16,
+          vy: (Math.random() - 0.85) * 15,
+          size: Math.random() * 8 + 5,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.25
+        });
+      }
+
+      let frame = 0;
+      function tickConfetti() {
+        ctx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+        frame++;
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.36;
+          p.vx *= 0.985;
+          p.rot += p.vRot;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          ctx.restore();
+        });
+        if (frame < 110) {
+          requestAnimationFrame(tickConfetti);
+        } else {
+          ctx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+        }
+      }
+      tickConfetti();
+    }
+
+    // ==========================================
+    // 1. DANH MỤC 8 NHÓM & DỮ LIỆU ĐỊA ĐIỂM / PHONG CÁCH ẨM THỰC
+    // ==========================================
+    const CATEGORIES = [
+      { id: 'workshop', icon: '🕯️', label: 'Workshop thủ công', desc: 'Làm nến, gốm, bánh gừng', count: 8 },
+      { id: 'music', icon: '🎶', label: 'Âm nhạc & Music Box', desc: 'Hộp nhạc, đĩa than, acoustic', count: 6 },
+      { id: 'cafe', icon: '☕', label: 'Cafe decor Giáng sinh', desc: 'Không gian ấm, góc chụp xinh', count: 9 },
+      { id: 'food', icon: '🍲', label: 'Ẩm thực mùa đông', desc: 'Chọn theo gu món ăn', count: 7 },
+      { id: 'outdoor', icon: '🎄', label: 'Ngoài trời & Nhà thờ', desc: 'Dạo phố, nhà thờ, photobooth', count: 14 },
+      { id: 'books', icon: '📚', label: 'Sách vở & Hiệu sách', desc: 'Đọc sách, viết bưu thiếp', count: 5 },
+      { id: 'cinema', icon: '🎬', label: 'Phim ảnh & Nghệ thuật', desc: 'Xem phim, kịch nói, sân khấu', count: 4 },
+      { id: 'art', icon: '🖼️', label: 'Triển lãm & Sáng tạo', desc: 'Art space, tổ hợp sáng tạo', count: 5 }
+    ];
+
+    const MY_CUSTOM_NOTES = {
+      1: 'Ngay sát Bách Khoa, đi bộ qua cũng được. Bánh nướng thơm lừng, tự tay vẽ kem đường lên bánh quy gừng mang về làm quà.',
+      2: 'Tự chọn tinh dầu quế, thông, cam ngọt rồi đổ sáp tạo hình cây thông. Quán nằm trong ngõ nhưng gửi xe trước cửa khá gọn.',
+      9: 'Ngồi ngay mặt hồ Bảy Mẫu đối diện Bách Khoa, tối lên đèn nhìn ra hồ rất chill. Gửi xe ngay cổng công viên sát quán.',
+      10: 'Quán nhỏ ấm cúng, đèn vàng dịu và bật nhạc Giáng sinh nhẹ nhàng. Hợp ngồi trò chuyện sâu mà không bị ồn ào.'
+    };
+
+    const ALL_PLACES = [
+      // --- 1. WORKSHOP THỦ CÔNG (8) ---
+      { id: 1, cat: 'workshop', indoor: true, name: 'Sucrée Bakehouse - Workshop làm bánh', exp: 'Không gian tiệm bánh ấm áp ngay sát Bách Khoa, có sẵn cốt bánh quy gừng mới nướng và kem đường nhiều màu để tự trang trí.', address: '385 P. Trần Đại Nghĩa, Hai Bà Trưng', hours: '09:00 – 20:30', duration: 90 },
+      { id: 2, cat: 'workshop', indoor: true, name: 'Workshop Candles', exp: 'Tự phối tinh dầu mùa đông (quế, hồi, gỗ thông) và đổ nến thơm tạo hình cây thông, người tuyết. Không gian ấm cúng, dễ gửi xe.', address: '81B P. Bùi Thị Xuân, Hai Bà Trưng', hours: '09:00 – 21:30', duration: 90 },
+      { id: 3, cat: 'workshop', indoor: true, name: '96 Ceramics - Xưởng Gốm Thủ Công', exp: 'Nặn cốc uống cacao hoặc đĩa bánh quy rồi vẽ họa tiết bông tuyết, cây thông bằng màu men gốm. Mở muộn tới 22h.', address: '28 P. Đặng Văn Ngữ, Đống Đa', hours: '09:30 – 22:00', duration: 105 },
+      { id: 4, cat: 'workshop', indoor: true, name: 'Tiệm trà và làm gốm Lagom', exp: 'Vừa thưởng trà nóng vừa nặn gốm trong không gian tách biệt, nhẹ nhàng. Phố Nguyễn Huy Tự rộng rãi nên để xe rất thoải mái.', address: '26 P. Nguyễn Huy Tự, Hai Bà Trưng', hours: '08:30 – 22:30', duration: 105 },
+      { id: 5, cat: 'workshop', indoor: true, name: 'Chia.kandles - Nến Thơm Handmade', exp: 'Studio làm nến thơm và sáp thơm treo tủ/phòng thủ công, mùi hương dịu nhẹ, không gian nhỏ xinh tách khỏi phố lớn.', address: '32 Ngõ 25 P. Võ Văn Dũng, Đống Đa', hours: '09:00 – 21:00', duration: 90 },
+      { id: 6, cat: 'workshop', indoor: true, name: 'Lamor Studio', exp: 'Trải nghiệm vẽ tranh canvas hoặc tự làm phụ kiện, đồ trang trí thủ công mang không khí lễ hội cuối năm.', address: 'Tầng 6, 64 P. Hào Nam, Đống Đa', hours: '10:00 – 20:00', duration: 90 },
+      { id: 7, cat: 'workshop', indoor: true, name: 'Authentic Bat Trang - Ceramic Workshop', exp: 'Vẽ gốm nghệ thuật Bát Tràng ngay khu trung tâm, nhiều phôi gốm xinh để tự tay trang trí quà lưu niệm.', address: '115 P. Hàng Gai, Hoàn Kiếm', hours: '07:00 – 23:30', duration: 90 },
+      { id: 8, cat: 'workshop', indoor: true, name: 'Bảo tàng Boardgame Mazzy', exp: 'Chơi các boardgame tương tác nhẹ nhàng trong phòng ấm áp, rất hợp nếu trời mưa lạnh không muốn di chuyển ngoài đường.', address: '75 Ngõ 6 P. Đặng Văn Ngữ, Đống Đa', hours: '09:00 – 23:00', duration: 90 },
+
+      // --- 2. ÂM NHẠC & MUSIC BOX (6) ---
+      { id: 56, cat: 'music', indoor: true, name: 'Workshop Làm Hộp Nhạc Gỗ (Music Box)', exp: 'Tự tay lắp ráp bộ máy dây cót cơ học, chọn giai điệu Giáng sinh kinh điển và trang trí mô hình gỗ mini bên trên hộp nhạc.', address: 'Khu Đặng Văn Ngữ – Hào Nam (Đặt lịch trước)', hours: '09:30 – 21:00', duration: 90 },
+      { id: 57, cat: 'music', indoor: true, name: 'Tiệm Quà & Hộp Nhạc Cổ Điển (Music Box Gallery)', exp: 'Ghé không gian trưng bày hộp nhạc gỗ, quả cầu tuyết phát nhạc và chọn một giai điệu Giáng sinh làm kỷ niệm.', address: 'Khu Hàng Trống – Nhà Thờ, Hoàn Kiếm', hours: '09:00 – 21:30', duration: 45 },
+      { id: 10, cat: 'music', indoor: true, name: 'Stereo Coffee (Không gian nhạc cổ điển)', exp: 'Không gian hoài cổ với ánh đèn vàng dịu, dàn âm thanh chất lượng bật nhạc Giáng sinh nhẹ nhàng, rất hợp ngồi trò chuyện.', address: '77 P. Tuệ Tĩnh, Hai Bà Trưng', hours: '07:30 – 23:00', duration: 75 },
+      { id: 16, cat: 'music', indoor: true, name: 'Quán Cầm (Cafe & Nhạc nhẹ)', exp: 'Không gian gác 3 hoài niệm, yên tĩnh và ấm áp với những bản nhạc nhẹ nhàng tách biệt hẳn khỏi sự ồn ào phố xá.', address: 'Gác 3, 06 P. Nguyễn Thượng Hiền, Hai Bà Trưng', hours: '09:00 – 21:30', duration: 75 },
+      { id: 58, cat: 'music', indoor: true, name: 'Vinyl Listening Session / Cafe Đĩa Than', exp: 'Thưởng thức âm thanh mộc mạc, ấm áp của đĩa than với các album nhạc Jazz và Giáng sinh cổ điển trong không gian tối giản.', address: 'Khu Nguyễn Du – Yết Kiêu, Hai Bà Trưng', hours: '14:00 – 23:00', duration: 75 },
+      { id: 26, cat: 'music', indoor: true, name: 'Nhà hát Lớn Hà Nội (Hòa nhạc thính phòng)', exp: 'Thưởng thức chương trình hòa nhạc thính phòng mùa lễ hội trong không gian kiến trúc Pháp cổ sang trọng, ấm áp.', address: '1 Tràng Tiền, Hoàn Kiếm', hours: '19:30 – 22:00', duration: 120 },
+
+      // --- 3. CAFE DECOR GIÁNG SINH (9) ---
+      { id: 9, cat: 'cafe', indoor: true, name: 'The Sipping Bar - Waterfront', exp: 'Nằm trong công viên Thống Nhất đối diện Bách Khoa, view thẳng mặt hồ Bảy Mẫu lung linh đèn tối, có khu trong nhà ấm áp.', address: 'Công viên Thống Nhất, mặt Đ. Đại Cồ Việt', hours: '09:00 – 22:00', duration: 75 },
+      { id: 11, cat: 'cafe', indoor: true, name: 'Cafe & Flower with S Florist', exp: 'Kết hợp tiệm hoa tươi và cafe nên không gian dịp lễ rất thơ mộng, nhiều góc chụp ảnh xinh cùng hoa và phụ kiện Noel.', address: '128 P. Mai Hắc Đế, Hai Bà Trưng', hours: '07:30 – 22:00', duration: 75 },
+      { id: 12, cat: 'cafe', indoor: true, name: 'Mood kafe', exp: 'Quán nổi tiếng decor theo mùa lễ hội cực kỳ có gu, nhiều góc chụp ảnh đẹp, cách Bách Khoa chỉ khoảng 6–7 phút chạy xe.', address: 'Tập thể D3 P. Đặng Văn Ngữ, Đống Đa', hours: '07:30 – 23:00', duration: 75 },
+      { id: 13, cat: 'cafe', indoor: true, name: 'Maison de Éte', exp: 'Quán nhỏ xinh mang phong cách châu Âu ấm cúng, ánh đèn vàng dịu và đồ uống nóng mùa đông rất hợp ngồi ngày lạnh.', address: '17 Ngõ 4C P. Đặng Văn Ngữ, Đống Đa', hours: '09:00 – 22:00', duration: 75 },
+      { id: 14, cat: 'cafe', indoor: true, name: 'Gác Miên', exp: 'Không gian trầm ấm, yên tĩnh, tách biệt khỏi sự xô bồ, thích hợp để ngồi đọc sách hoặc trò chuyện nhẹ nhàng.', address: 'A8 Ngõ 1A P. Tôn Thất Tùng, Đống Đa', hours: '09:00 – 22:30', duration: 75 },
+      { id: 15, cat: 'cafe', indoor: true, name: 'Trốn Xin Chào', exp: 'Quán nhỏ yên tĩnh nép trong ngõ khu Hoàng Cầu, decor mộc mạc ấm áp, tránh ồn ào và rất hợp trú mưa.', address: '32 Ngõ 113 P. Hoàng Cầu, Đống Đa', hours: '08:00 – 23:00', duration: 75 },
+      { id: 17, cat: 'cafe', indoor: true, name: '6 Café', exp: 'Quán nhỏ tinh tế trên con phố rợp bóng cây, không gian vừa vặn, nhẹ nhàng để nghỉ chân giữa buổi.', address: '6 P. Thi Sách, Hai Bà Trưng', hours: '07:30 – 21:30', duration: 60 },
+      { id: 18, cat: 'cafe', indoor: true, name: 'THAIYEN CAFE', exp: 'Không gian gọn gàng, mùi cà phê rang thơm ấm dưới hàng cây phố Nguyễn Du, đường rộng dễ tạt xe.', address: '71A P. Nguyễn Du, Hai Bà Trưng', hours: '07:30 – 22:00', duration: 60 },
+      { id: 19, cat: 'cafe', indoor: true, name: 'Tiệm Nhà Xoài Coffee', exp: 'Quán nhỏ xinh, gần gũi ngay sát khu Bách Khoa – Bạch Mai, không khí ấm áp như ở nhà.', address: '12 P. Hồng Mai, Hai Bà Trưng', hours: '08:00 – 22:30', duration: 60 },
+
+      // --- 4. SÁCH VỞ & HIỆU SÁCH ĐỘC LẬP (5) ---
+      { id: 20, cat: 'books', indoor: true, name: 'Đông Tây Cafe Sách Tạ Quang Bửu', exp: 'Cafe sách lâu đời ngay trong khu tập thể Bách Khoa, không gian yên tĩnh nhiều đầu sách hay, cực tiện di chuyển.', address: '103 K2 Ngõ 48 P. Tạ Quang Bửu, Hai Bà Trưng', hours: '07:00 – 22:30', duration: 75 },
+      { id: 21, cat: 'books', indoor: true, name: 'Phố Sách Hà Nội (Phố 19/12)', exp: 'Không gian đi bộ có mái che thoáng đãng, nhiều hiệu sách nhỏ xinh và ghế gỗ nghỉ chân, mưa nhẹ vẫn dạo được.', address: 'P. 19 Tháng 12, Hoàn Kiếm', hours: '08:00 – 22:00', duration: 60 },
+      { id: 22, cat: 'books', indoor: true, name: 'Bookworm Bookstreet Kiosk', exp: 'Kiosk sách ngoại văn, bưu thiếp Giáng sinh và nhiều món quà lưu niệm nhỏ xinh trong lòng Phố Sách.', address: 'Kiosk Phố Sách P. 19 Tháng 12, Hoàn Kiếm', hours: '09:30 – 19:30', duration: 45 },
+      { id: 23, cat: 'books', indoor: true, name: 'Nhà sách Mão', exp: 'Tiệm sách gác xép cổ điển mang đậm chất Hà Nội xưa, không gian ấm cúng tách biệt với nhịp sống hối hả bên dưới.', address: 'Tầng 2, 5 P. Đinh Lễ, Hoàn Kiếm', hours: '09:00 – 21:00', duration: 60 },
+      { id: 24, cat: 'books', indoor: true, name: 'Tranquil Books & Coffee', exp: 'Cafe sách yên tĩnh với ánh đèn vàng ấm, nhạc không lời dịu nhẹ và góc viết bưu thiếp rất chill.', address: '5 P. Nguyễn Quang Bích, Hoàn Kiếm', hours: '08:00 – 22:00', duration: 75 },
+
+      // --- 5. PHIM ẢNH & NGHỆ THUẬT TRÌNH DIỄN (4) ---
+      { id: 25, cat: 'cinema', indoor: true, name: 'Nhà hát Tuổi Trẻ Việt Nam', exp: 'Xem kịch nói, hài kịch hoặc chương trình nghệ thuật buổi tối trong nhà hát ấm cúng, bãi gửi xe ngay trong sân rất rộng.', address: '11 P. Ngô Thì Nhậm, Hai Bà Trưng', hours: '19:30 – 22:00', duration: 120 },
+      { id: 27, cat: 'cinema', indoor: true, name: 'Trung tâm Chiếu phim Quốc gia', exp: 'Xem phim điện ảnh hoặc các suất chiếu phim chủ đề Giáng sinh buổi tối, lựa chọn lý tưởng cho ngày trời mưa lạnh.', address: '87 P. Láng Hạ, Đống Đa', hours: '08:00 – 24:00', duration: 120 },
+      { id: 28, cat: 'cinema', indoor: true, name: 'Kinomax Cafe Phim 3D/HD', exp: 'Phòng chiếu phim mini riêng tư ấm áp để tự chọn và xem lại các bộ phim Giáng sinh kinh điển như Home Alone, Love Actually.', address: '140 P. Thái Hà, Đống Đa', hours: '09:00 – 23:30', duration: 120 },
+      { id: 29, cat: 'cinema', indoor: true, name: 'Cafe film Nstay', exp: 'Phòng chiếu phim mini riêng tư, ấm cúng, không lo thời tiết mưa gió bên ngoài.', address: '213 P. Vũ Tông Phan, Thanh Xuân', hours: 'Mở 24/24', duration: 120 },
+
+      // --- 6. TRIỂN LÃM NGHỆ THUẬT & TỔ HỢP SÁNG TẠO (5) ---
+      { id: 30, cat: 'art', indoor: true, name: 'Complex 01', exp: 'Tổ hợp sáng tạo cải tạo từ nhà máy cũ với nhiều tiệm thủ công, triển lãm nhỏ, hiệu sách và quán cafe trong nhà nối liền nhau.', address: '29 Ngách 31 Ngõ 167 P. Tây Sơn, Đống Đa', hours: '08:00 – 23:00', duration: 90 },
+      { id: 31, cat: 'art', indoor: true, name: 'Bảo tàng Phụ nữ Việt Nam', exp: 'Không gian trưng bày hiện đại, yên tĩnh và chỉn chu vào buổi chiều, bãi gửi xe rộng ngay trong khuôn viên.', address: '36 P. Lý Thường Kiệt, Hoàn Kiếm', hours: '08:00 – 17:00', duration: 75 },
+      { id: 32, cat: 'art', indoor: true, name: 'Mơ Art Space', exp: 'Không gian triển lãm nghệ thuật đương đại tinh tế, yên bình và rất có gu thẩm mỹ.', address: '136 P. Hàng Trống, Hoàn Kiếm', hours: '09:00 – 20:00', duration: 60 },
+      { id: 33, cat: 'art', indoor: true, name: 'Nhà Triển Lãm Nghệ Thuật Việt Nam', exp: 'Tham quan các triển lãm tranh/ảnh dịp cuối năm trong không gian thoáng rộng.', address: '29 P. Hàng Bài, Hoàn Kiếm', hours: '08:30 – 18:30', duration: 60 },
+      { id: 34, cat: 'art', indoor: true, name: 'Chu Choah - Local Art & Souvenirs', exp: 'Tiệm nghệ thuật địa phương xinh xắn bày bán tranh minh họa, thiệp Giáng sinh và đồ lưu niệm thủ công.', address: '02 Ngõ Hội Vũ, Hoàn Kiếm', hours: '09:00 – 21:00', duration: 45 },
+
+      // --- 7. NGOÀI TRỜI, NHÀ THỜ & PHOTOBOOTH (14) ---
+      { id: 35, cat: 'outdoor', indoor: false, name: 'Công viên Thống Nhất & Hồ Bảy Mẫu', exp: 'Dạo bộ ven hồ hít thở không khí lạnh đầu tối ngay sát Bách Khoa, gửi xe cổng Trần Nhân Tông hoặc Đại Cồ Việt rất tiện.', address: 'Mặt Đ. Đại Cồ Việt / Trần Nhân Tông, Hai Bà Trưng', hours: '06:00 – 22:00', duration: 45 },
+      { id: 36, cat: 'outdoor', indoor: false, name: 'Hồ Thiền Quang', exp: 'Cung đường dạo bộ ven hồ rợp bóng cây cổ thụ, yên bình và thoáng đãng hơn hẳn khu vực Hồ Gươm.', address: 'Đ. Nguyễn Du – Trần Bình Trọng, Hai Bà Trưng', hours: 'Cả ngày', duration: 45 },
+      { id: 37, cat: 'outdoor', indoor: false, name: 'Vườn Hoa Pasteur', exp: 'Vườn hoa nhỏ yên bình nằm giữa khu biệt thự Pháp cổ rợp bóng cây.', address: '68 P. Trần Thánh Tông, Hai Bà Trưng', hours: 'Cả ngày', duration: 30 },
+      { id: 38, cat: 'outdoor', indoor: false, name: 'Vườn hoa Con Cóc (Diên Hồng)', exp: 'Không gian mở thoáng đãng ngay cạnh Nhà hát Lớn và Khách sạn Metropole trang trí Giáng sinh lộng lẫy.', address: 'P. Ngô Quyền, Hoàn Kiếm', hours: 'Cả ngày', duration: 45 },
+      { id: 39, cat: 'outdoor', indoor: true, name: 'Vincom Center Bà Triệu', exp: 'Cách Bách Khoa hơn 1km, có sảnh trang trí cây thông lớn, bên trong trung tâm thương mại ấm áp và hầm gửi xe rộng.', address: '191 P. Bà Triệu, Hai Bà Trưng', hours: '10:00 – 22:00', duration: 60 },
+      { id: 40, cat: 'outdoor', indoor: false, name: 'Phố Hàng Mã', exp: 'Ngắm phố phường rực rỡ sắc đỏ xanh của đồ trang trí Noel, mua bờm tuần lộc hoặc phụ kiện chụp ảnh.', address: 'P. Hàng Mã, Hoàn Kiếm', hours: 'Cả ngày', duration: 45 },
+      { id: 41, cat: 'outdoor', indoor: false, name: 'Nhà thờ Hàm Long', exp: 'Kiến trúc Gothic cổ kính, hang đá Giáng sinh làm rất công phu nhưng thoáng và dễ tạt xe hơn khu Nhà Thờ Lớn.', address: '21 P. Hàm Long, Hoàn Kiếm', hours: 'Mở cửa tối', duration: 45 },
+      { id: 42, cat: 'outdoor', indoor: false, name: 'Nhà Thờ Sainte Marie', exp: 'Không gian yên bình, trang nhã giữa lòng phố Hai Bà Trưng, hợp ghé dạo nhẹ nhàng buổi tối.', address: '37 P. Hai Bà Trưng, Hoàn Kiếm', hours: 'Mở cửa tối', duration: 40 },
+      { id: 43, cat: 'outdoor', indoor: false, name: 'Nhà Thờ Giáo Xứ Tân Lạc', exp: 'Nằm ngay sát khu Bách Khoa – Bạch Mai, không khí Giáng sinh ấm cúng, gần gũi, đi xe chỉ mất 3–5 phút.', address: '17 Ngõ Tân Lạc, P. Bạch Mai, Hai Bà Trưng', hours: 'Mở cửa tối', duration: 30 },
+      { id: 44, cat: 'outdoor', indoor: false, name: 'Nhà thờ Chính tòa Thánh Giuse (Nhà Thờ Lớn)', exp: 'Không khí lễ hội sôi động nhất thành phố với cây thông khổng lồ trước quảng trường (nên đi sau 21:30 cho đỡ đông).', address: '1 P. Nhà Thờ, Hoàn Kiếm', hours: 'Cả ngày', duration: 45 },
+      { id: 45, cat: 'outdoor', indoor: true, name: 'LeDépart Booth (Photobooth)', exp: 'Chụp bộ ảnh Photobooth lưu kỷ niệm với phụ kiện Noel ngay trên trục Phố Huế, có chỗ để xe thuận tiện.', address: '96 P. Huế, Hai Bà Trưng', hours: '09:00 – 24:00', duration: 30 },
+      { id: 46, cat: 'outdoor', indoor: true, name: 'Malowe Photobooth', exp: 'Tiệm photobooth phong cách Hàn Quốc nhiều phụ kiện Giáng sinh xinh xắn trên phố Hai Bà Trưng.', address: '79D P. Hai Bà Trưng, Hoàn Kiếm', hours: '09:00 – 22:30', duration: 30 },
+      { id: 47, cat: 'outdoor', indoor: true, name: 'Photo Razzle Dazzle', exp: 'Chụp ảnh lấy ngay tông màu vintage ấm áp, hợp lưu giữ kỷ niệm cuối năm.', address: '4B P. Hàng Bài, Hoàn Kiếm', hours: '09:00 – 23:00', duration: 30 },
+      { id: 48, cat: 'outdoor', indoor: true, name: 'Photoism', exp: 'Phòng chụp photobooth tự động mở khuya ngay gần khu Nhà Thờ.', address: '12 P. Nhà Thờ, Hoàn Kiếm', hours: '09:00 – 01:30', duration: 30 },
+
+      // --- 8. ẨM THỰC MÙA ĐÔNG (CHỌN THEO PHONG CÁCH MÓN ĂN - 7) ---
+      { id: 49, cat: 'food', indoor: true, isCuisineType: true, name: '🍣 Đồ Nhật (Yakiniku nướng than / Ramen nóng)', exp: 'Thịt nướng Nhật trong không gian có vách ngăn riêng tư ấm cúng hoặc một bát mì Ramen nóng hổi ngày lạnh.', address: 'Khu Triệu Việt Vương – Bùi Thị Xuân – Linh Lang', hours: '17:00 – 22:30', duration: 90 },
+      { id: 50, cat: 'food', indoor: true, isCuisineType: true, name: '🥘 Đồ Hàn (Lẩu tokbokki / Gà nướng phô mai / Fusion)', exp: 'Không gian hiện đại, ấm áp với các món Hàn nóng hổi hoặc biến tấu tinh tế rất hợp tiết trời Noel.', address: 'Khu Hai Bà Trưng – Xã Đàn – Trần Đại Nghĩa', hours: '17:00 – 23:00', duration: 90 },
+      { id: 51, cat: 'food', indoor: true, isCuisineType: true, name: '🥟 Đồ Trung (Dimsum / Lẩu Tứ Xuyên / Mì kéo)', exp: 'Thưởng thức xửng dimsum nóng hổi, vịt quay hoặc lẩu cay tê ấm bụng trong không gian ấm cúng.', address: 'Khu Bà Triệu – Phan Chu Trinh – Tràng Tiền', hours: '17:00 – 22:30', duration: 90 },
+      { id: 52, cat: 'food', indoor: true, isCuisineType: true, name: '🕯️ Bistro / Đồ Âu (Steak / Pasta / Cold Cuts)', exp: 'Bữa tối kiểu Âu ánh nến ấm áp, nhạc Giáng sinh cổ điển nhẹ nhàng trên những tuyến phố rộng dễ đỗ xe.', address: 'Khu Lê Thánh Tông – Quang Trung – Trần Quốc Toản', hours: '17:30 – 23:00', duration: 90 },
+      { id: 53, cat: 'food', indoor: true, isCuisineType: true, name: '🍰 Bánh ngọt & Trà chiều Giáng sinh', exp: 'Thưởng thức bánh khúc cây, bánh quy gừng, cacao nóng Marshmallow và trà hoa quả ấm áp.', address: 'Các tiệm bánh & trà khu Nguyễn Du – Hoàn Kiếm', hours: '15:00 – 22:00', duration: 75 },
+      { id: 54, cat: 'food', indoor: true, isCuisineType: true, name: '🍲 Lẩu nóng mùa đông (Lẩu riêu / Lẩu gà / Lẩu cháo)', exp: 'Ngồi trong nhà quây quần bên nồi lẩu bốc khói nghi ngút, lựa chọn tuyệt vời cho tối mùa đông hoặc ngày mưa.', address: 'Khu Hoa Lư – Vân Hồ – Đại Cồ Việt', hours: '17:00 – 23:00', duration: 90 },
+      { id: 55, cat: 'food', indoor: true, isCuisineType: true, name: '🥢 Đồ Việt truyền thống / Ăn vặt nóng', exp: 'Bữa cơm Việt ấm cúng trong biệt thự cổ hoặc dạo ăn vặt ốc nóng, bánh đúc nóng quen thuộc.', address: 'Khu Yết Kiêu – Tạ Quang Bửu – Ngõ Tự Do', hours: '16:30 – 23:00', duration: 75 }
+    ];
+
+    const BLIND_BAG_WISHES = [
+      { id: 'w1', badge: 'Túi Mù #01 • Bơ Bồng Bềnh', text: 'Đông về gió lạnh ngoài hiên\nChúc Bơ ấm áp, bình yên tháng ngày.' },
+      { id: 'w2', badge: 'Túi Mù #02 • Bơ Ngào Ngạt', text: 'Bơ như trái ngọt đầu mùa\nGiáng sinh rạng rỡ, chan hòa niềm vui.' },
+      { id: 'w3', badge: 'Túi Mù #03 • Bơ Nhăng Nhăng ', text: 'Cây thông lấp lánh ánh sao\nMùa đông Bơ đến, ngọt ngào niềm vui.' },
+      { id: 'w4', badge: 'Túi Mù #04 • Bơ Dung Dăng', text: 'Xếp bao bận rộn sang bên\nAnh mời Bơ nhé, êm đềm dạo chơi.' },
+      { id: 'w5', badge: 'Túi Mù #05 • Bơ Bập Bùng', text: 'Chuông ngân vang khắp đất trời\nƯớc gì Bơ mãi chẳng vơi nụ cười.' },
+      { id: 'w6', badge: 'Túi Mù #06 • Bơ Nhớ Thương', text: 'Trời đông se lạnh chẳng chờ\nGặp Bơ một phút, hàng giờ nhớ nhung.' }
+    ];
+
+    ALL_PLACES.forEach(p => {
+      if (MY_CUSTOM_NOTES[p.id]) {
+        p.exp = MY_CUSTOM_NOTES[p.id];
+      }
+    });
+
+    // ==========================================
+    // 2. TRẠNG THÁI ỨNG DỤNG
+    // ==========================================
+    const state = {
+      selectedCategories: ['workshop', 'music', 'cafe'],
+      activeSubFilter: 'all',
+      searchQuery: '',
+      startTime: '15:30',
+      weather: 'sunny',
+      itinerary: [],
+      note: '',
+      hasUnboxedWish: false,
+      selectedWish: null,
+      riddleUnlockedCount: 0,
+      giftGuess: '',
+      hasDoodle: false,
+      attachDoodle: true,
+      ticketCode: 'AVO-' + Math.floor(100 + Math.random() * 899)
+    };
+
+    const GIFT_RIDDLES = [
+      {
+        step: 1,
+        question: 'Câu 1: Có bao nhiêu triệu chứng chỉ dấu một người không khỏe?',
+        placeholder: 'Nhập dãy số đáp án...',
+        hint: 'Gợi ý: Một con số 10 chữ số bắt đầu bằng 100000...',
+        poemLine: 'Nhỏ xinh tựa một đám mây,',
+        check: (raw) => raw.replace(/[\s.,-]/g, '') === '1000005828'
+      },
+      {
+        step: 2,
+        question: 'Câu 2: Loại quả nào có chứa Bơ?',
+        placeholder: 'Nhập tên loại quả (tiếng Anh hoặc tiếng Việt)...',
+        hint: 'Gợi ý: Quả mọng màu xanh tím, tiếng Anh là Blue...berries!',
+        poemLine: 'Chạm vào êm ái, ngất ngây dịu mềm.',
+        check: (raw) => {
+          const norm = raw.trim().toLowerCase().replace(/\s+/g, '');
+          return ['blueberries', 'blueberry', 'quảviệtquất', 'việtquất'].includes(norm);
+        }
+      },
+      {
+        step: 3,
+        question: 'Câu 3: Phòng học đầu tiên học chung ở ngành học số 1 ĐHBKHN?',
+        placeholder: 'Ví dụ: D9 - ...',
+        hint: 'Gợi ý: Tòa D9, tầng 3, phòng số 306 nhé!',
+        poemLine: 'Lặng thầm nằm ở một bên,',
+        check: (raw) => {
+          const norm = raw.trim().toLowerCase().replace(/[\s\-_–—]/g, '');
+          return norm === 'd9306';
+        }
+      },
+      {
+        step: 4,
+        isPraiseRunaway: true,
+        question: 'Câu 4: Bơ có vừa giỏi, vừa xinh, vừa thông minh, tinh tế, dễ thương, duyên dáng, tài năng, tốt bụng lại còn tràn đầy năng lượng tích cực đúng không?',
+        hint: 'Gợi ý: Sự thật hiển nhiên này chỉ có duy nhất một nút bấm được thôi nha!',
+        poemLine: 'Vừa tay ôm trọn, bình yên tháng ngày.'
+      }
+    ];
+
+    // ==========================================
+    // 2.5. CÁC HÀM TRỢ GIÚP DỮ LIỆU & LỊCH TRÌNH
+    // ==========================================
+    function getCatObj(catId) {
+      return CATEGORIES.find(c => c.id === catId) || null;
+    }
+
+    function getMapsUrl(place) {
+      if (!place) return 'https://www.google.com/maps';
+      const query = place.isCuisineType
+        ? `${place.name} ${place.address} Hà Nội`
+        : `${place.name} ${place.address}`;
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+    }
+
+    function getCategoryStageWeight(catId) {
+      const weights = {
+        workshop: 1,
+        art: 2,
+        books: 3,
+        music: 4,
+        cafe: 5,
+        food: 6,
+        cinema: 7,
+        outdoor: 8
+      };
+      return weights[catId] || 50;
+    }
+
+    function getStageNameByIndex(idx, total) {
+      if (total <= 1) return 'Điểm hẹn chính';
+      const labels = [
+        'Chặng 1 • Khởi động',
+        'Chặng 2 • Nhẹ nhàng',
+        'Chặng 3 • Ấm bụng',
+        'Chặng 4 • Chill tối'
+      ];
+      return labels[idx] || `Chặng ${idx + 1}`;
+    }
+
+    function getPlacesMatchingWeather(placesList) {
+      if (state.weather === 'rainy') {
+        return placesList.filter(p => p.indoor === true);
+      }
+      return placesList;
+    }
+
+    function parseMinutes(hhmm) {
+      const [h, m] = hhmm.split(':').map(Number);
+      return h * 60 + m;
+    }
+
+    function formatMinutes(totalMins) {
+      const h = Math.floor(totalMins / 60) % 24;
+      const m = totalMins % 60;
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+    }
+
+    function computeTimedSchedule() {
+      let currentMins = parseMinutes(state.startTime);
+      const total = state.itinerary.length;
+      return state.itinerary.map((item, idx) => {
+        const place = item.placeId === 'MYSTERY' ? null : ALL_PLACES.find(p => p.id === item.placeId);
+        const dur = place ? place.duration : 60;
+        const startStr = formatMinutes(currentMins);
+        const endStr = formatMinutes(currentMins + dur);
+        currentMins += dur + 15;
+        return {
+          ...item,
+          place,
+          stageLabel: getStageNameByIndex(idx, total),
+          timeRange: `${startStr} – ${endStr}`
+        };
+      });
+    }
+
+    // ==========================================
+    // 3. RENDER BƯỚC 1 & BƯỚC 2 (CHỌN NHÓM & LIST QUÁN)
+    // ==========================================
+    function renderCategorySelector() {
+      const grid = document.getElementById('category-selector-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      CATEGORIES.forEach(cat => {
+        const isSelected = state.selectedCategories.includes(cat.id);
+        const weatherFilteredCount = getPlacesMatchingWeather(ALL_PLACES.filter(p => p.cat === cat.id)).length;
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = `sticker-card p-3.5 text-left flex flex-col justify-between transition ${
+          isSelected ? 'selected' : 'opacity-90'
+        }`;
+        card.onclick = () => toggleCategorySelection(cat.id);
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-1 mb-1.5">
+            <span class="text-xl">${cat.icon}</span>
+            <span class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold ${
+              isSelected ? 'bg-peppermint text-white animate-pop' : 'border-2 border-dashed border-avocadoDark/40 text-transparent'
+            }">✓</span>
+          </div>
+          <div>
+            <div class="font-candy font-bold text-sm text-forestText leading-snug">${cat.label}</div>
+            <div class="text-[11px] text-forestText/70 mt-0.5 line-clamp-1">${cat.desc}</div>
+            <div class="font-mono text-[10px] font-bold text-avocadoDark mt-1">${weatherFilteredCount} gợi ý</div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function toggleCategorySelection(catId) {
+      const idx = state.selectedCategories.indexOf(catId);
+      if (idx >= 0) {
+        state.selectedCategories.splice(idx, 1);
+        if (state.activeSubFilter === catId) state.activeSubFilter = 'all';
+      } else {
+        state.selectedCategories.push(catId);
+      }
+      syncAllViews();
+    }
+
+    document.getElementById('select-all-cats-btn').addEventListener('click', () => {
+      if (state.selectedCategories.length === CATEGORIES.length) {
+        state.selectedCategories = ['workshop', 'cafe'];
+      } else {
+        state.selectedCategories = CATEGORIES.map(c => c.id);
+      }
+      state.activeSubFilter = 'all';
+      syncAllViews();
+    });
+
+    function renderStep2Venues() {
+      const wrapper = document.getElementById('step2-venues-wrapper');
+      if (!wrapper) return;
+
+      if (state.selectedCategories.length === 0) {
+        wrapper.innerHTML = `
+          <div class="bg-white/90 border-2 border-dashed border-avocadoMedium rounded-[26px] p-6 text-center">
+            <p class="font-candy font-bold text-base text-avocadoDark">🥑 Bơ hãy tích chọn ít nhất 1 nhóm hoạt động ở Bước 1 để xem danh sách quán gợi ý nhé!</p>
+          </div>
+        `;
+        return;
+      }
+
+      const activeCats = CATEGORIES.filter(c => state.selectedCategories.includes(c.id));
+      let basePlaces = ALL_PLACES.filter(p => state.selectedCategories.includes(p.cat));
+      basePlaces = getPlacesMatchingWeather(basePlaces);
+
+      let filteredPlaces = state.activeSubFilter === 'all'
+        ? basePlaces
+        : basePlaces.filter(p => p.cat === state.activeSubFilter);
+
+      if (state.searchQuery.trim()) {
+        const q = state.searchQuery.trim().toLowerCase();
+        filteredPlaces = filteredPlaces.filter(p =>
+          p.name.toLowerCase().includes(q) ||
+          p.exp.toLowerCase().includes(q) ||
+          p.address.toLowerCase().includes(q)
+        );
+      }
+
+      wrapper.innerHTML = `
+        <div class="bg-white/95 border-2 border-avocadoMedium rounded-[26px] p-5 sm:p-6 shadow-[0_5px_0_#C8DFC2]">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-avocadoDark text-white font-mono text-[10px] font-bold tracking-wider mb-1">
+                BƯỚC 2 • CHỌN ĐIỂM DỪNG CHI TIẾT
+              </span>
+              <h2 class="font-candy font-bold text-xl sm:text-2xl text-avocadoDark">
+                Danh sách gợi ý theo nhóm Bơ đã chọn (${filteredPlaces.length})
+              </h2>
+            </div>
+            <input id="venue-search-input" type="text" value="${state.searchQuery.replace(/"/g, '&quot;')}" placeholder="🔍 Tìm nhanh tên quán hoặc phố..." class="w-full sm:w-64 rounded-full bg-avocadoLight/80 border-2 border-avocadoMedium px-3.5 py-1.5 text-xs text-forestText focus:outline-none focus:border-avocadoDark">
+          </div>
+
+          <div id="sub-filter-pills" class="flex flex-wrap gap-2 mb-4">
+            <button type="button" data-sub="all" class="cat-pill ${state.activeSubFilter === 'all' ? 'active' : ''}">
+              <span>Tất cả đã chọn</span>
+              <span class="pill-count">${basePlaces.length}</span>
+            </button>
+            ${activeCats.map(c => {
+              const cnt = getPlacesMatchingWeather(ALL_PLACES.filter(p => p.cat === c.id)).length;
+              return `
+                <button type="button" data-sub="${c.id}" class="cat-pill ${state.activeSubFilter === c.id ? 'active' : ''}">
+                  <span>${c.icon} ${c.label}</span>
+                  <span class="pill-count">${cnt}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <div id="venues-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+        </div>
+      `;
+
+      const searchInput = document.getElementById('venue-search-input');
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          state.searchQuery = e.target.value;
+          renderStep2Venues();
+        });
+      }
+
+      wrapper.querySelectorAll('#sub-filter-pills .cat-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeSubFilter = btn.dataset.sub;
+          renderStep2Venues();
+        });
+      });
+
+      const cardsGrid = document.getElementById('venues-cards-grid');
+      if (filteredPlaces.length === 0) {
+        cardsGrid.innerHTML = `<div class="col-span-full text-center py-6 text-xs text-forestText/70">Không tìm thấy địa điểm phù hợp với từ khóa hoặc chế độ thời tiết hiện tại.</div>`;
+        return;
+      }
+
+      filteredPlaces.forEach(place => {
+        const isPicked = state.itinerary.some(item => item.placeId === place.id);
+        const catObj = getCatObj(place.cat);
+        const card = document.createElement('div');
+        card.className = `sticker-card p-4 flex flex-col justify-between min-h-[192px] ${isPicked ? 'selected' : ''}`;
+        card.onclick = () => togglePlaceInItinerary(place.id);
+        card.innerHTML = `
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-full bg-white border border-avocadoMedium text-[11px] font-candy font-bold text-avocadoDark">
+                  ${catObj ? catObj.icon + ' ' + catObj.label : ''}
+                </span>
+                <span class="px-2 py-0.5 rounded-full bg-white/80 text-[10px] font-mono font-bold text-forestText/75">
+                  ${place.indoor ? '🏠 Trong nhà' : '🌤️ Ngoài trời'}
+                </span>
+              </div>
+              <span class="shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-candy font-bold ${
+                isPicked ? 'bg-peppermint text-white animate-pop' : 'bg-white border border-avocadoDark/30 text-avocadoDark'
+              }">
+                ${isPicked ? '✓ Đã chọn' : '+ Thêm vào thiệp'}
+              </span>
+            </div>
+
+            <h3 class="font-candy font-bold text-base text-forestText leading-snug mb-2">
+              ${place.name}
+            </h3>
+
+            <div class="bg-white/95 border border-avocadoMedium/80 rounded-2xl p-2.5 mb-2.5">
+              <p class="text-xs text-forestText/90 leading-relaxed line-clamp-3">
+                ${place.exp}
+              </p>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-dashed border-avocadoMedium flex items-center justify-between gap-2 text-[11px]">
+            <div class="min-w-0">
+              <div class="font-semibold text-avocadoDark truncate">📍 ${place.address}</div>
+              <div class="font-mono text-[10px] text-forestText/65">🕒 ${place.hours}</div>
+            </div>
+            <a href="${getMapsUrl(place)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="shrink-0 inline-flex items-center gap-0.5 px-2.5 py-1 rounded-full bg-white border border-avocadoDark/40 text-avocadoDark hover:bg-avocadoDark hover:text-white font-bold transition">
+              <span>Maps</span><span>↗</span>
+            </a>
+          </div>
+        `;
+        cardsGrid.appendChild(card);
+      });
+    }
+
+    function togglePlaceInItinerary(placeId) {
+      const existingIdx = state.itinerary.findIndex(item => item.placeId === placeId);
+      const place = ALL_PLACES.find(p => p.id === placeId);
+      if (existingIdx >= 0) {
+        state.itinerary.splice(existingIdx, 1);
+        showToast(`Đã bỏ "${place ? place.name : 'điểm dừng'}" khỏi hành trình`);
+      } else {
+        state.itinerary.push({
+          uid: 'stop_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          placeId
+        });
+        state.itinerary.sort((a, b) => {
+          const pa = a.placeId === 'MYSTERY' ? null : ALL_PLACES.find(p => p.id === a.placeId);
+          const pb = b.placeId === 'MYSTERY' ? null : ALL_PLACES.find(p => p.id === b.placeId);
+          return (pa ? getCategoryStageWeight(pa.cat) : 99) - (pb ? getCategoryStageWeight(pb.cat) : 99);
+        });
+        showToast(`🥑 Đã thêm "${place ? place.name : 'điểm dừng'}" vào thiệp mời!`);
+      }
+      syncAllViews();
+    }
+
+    function renderSelectedStagesList() {
+      const listEl = document.getElementById('selected-stages-list');
+      const headerCount = document.getElementById('header-count');
+      const timedStops = computeTimedSchedule();
+      if (headerCount) headerCount.textContent = `${timedStops.length}`;
+      if (!listEl) return;
+
+      if (timedStops.length === 0) {
+        listEl.innerHTML = `
+          <div class="p-5 rounded-2xl bg-avocadoLight/60 border-2 border-dashed border-avocadoMedium text-center text-xs text-forestText/75">
+            Chưa có điểm dừng nào được chọn. Bơ có thể tích chọn ở Bước 2 phía trên hoặc bấm <strong>"🎲 Random cùng xúc xắc Bơ"</strong> nhé!
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = '';
+      timedStops.forEach((stop, idx) => {
+        const isMystery = stop.placeId === 'MYSTERY';
+        const row = document.createElement('div');
+        row.className = `p-3.5 rounded-2xl border-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 ${
+          isMystery ? 'bg-[#FDF8F2] border-caramel' : 'bg-avocadoLight/85 border-avocadoMedium'
+        }`;
+        row.innerHTML = `
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
+              <span class="font-mono text-xs font-bold text-peppermint">${stop.timeRange}</span>
+              <span class="px-2 py-0.5 rounded-full bg-white border border-avocadoMedium text-[10px] font-candy font-bold text-avocadoDark">${stop.stageLabel}</span>
+            </div>
+            <div class="font-candy font-bold text-sm sm:text-base text-forestText truncate">
+              ${isMystery ? '🎁 Hộp mù Giáng sinh (Bí mật dành cho Bơ)' : stop.place.name}
+            </div>
+            <div class="text-[11px] text-forestText/75 truncate">
+              ${isMystery ? '✨ Bất ngờ nhỏ được chuẩn bị riêng cho chặng này' : '📍 ' + stop.place.address}
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0 self-end sm:self-center">
+            <button type="button" ${idx === 0 ? 'disabled' : ''} onclick="moveStage(${idx}, -1)" class="w-7 h-7 rounded-full bg-white border border-avocadoMedium text-xs font-bold text-forestText disabled:opacity-35 hover:bg-avocadoLight" title="Đưa lên trước">↑</button>
+            <button type="button" ${idx === timedStops.length - 1 ? 'disabled' : ''} onclick="moveStage(${idx}, 1)" class="w-7 h-7 rounded-full bg-white border border-avocadoMedium text-xs font-bold text-forestText disabled:opacity-35 hover:bg-avocadoLight" title="Đưa xuống sau">↓</button>
+            <button type="button" onclick="removeStage(${idx})" class="px-2.5 h-7 rounded-full bg-white border border-peppermint/50 text-xs font-bold text-peppermint hover:bg-peppermint hover:text-white transition" title="Xóa chặng">✕</button>
+          </div>
+        `;
+        listEl.appendChild(row);
+      });
+    }
+
+    function moveStage(index, delta) {
+      const target = index + delta;
+      if (target < 0 || target >= state.itinerary.length) return;
+      const temp = state.itinerary[index];
+      state.itinerary[index] = state.itinerary[target];
+      state.itinerary[target] = temp;
+      syncAllViews();
+    }
+
+    function removeStage(index) {
+      state.itinerary.splice(index, 1);
+      syncAllViews();
+    }
+
+    function autoPlanFourStages(scrollToBuilder = false) {
+      const stagePools = [
+        ['workshop', 'art'],
+        ['music', 'cafe', 'books'],
+        ['food'],
+        ['outdoor', 'cinema', 'cafe']
+      ];
+      const chosenIds = new Set();
+      const newItinerary = [];
+
+      stagePools.forEach(cats => {
+        let candidates = ALL_PLACES.filter(p => cats.includes(p.cat) && !chosenIds.has(p.id));
+        candidates = getPlacesMatchingWeather(candidates);
+        if (candidates.length > 0) {
+          const picked = candidates[Math.floor(Math.random() * candidates.length)];
+          chosenIds.add(picked.id);
+          newItinerary.push({
+            uid: 'auto_' + picked.id + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+            placeId: picked.id
+          });
+        }
+      });
+
+      state.itinerary = newItinerary;
+      const pickedCats = new Set(newItinerary.map(item => ALL_PLACES.find(p => p.id === item.placeId).cat));
+      pickedCats.forEach(c => {
+        if (!state.selectedCategories.includes(c)) state.selectedCategories.push(c);
+      });
+
+      syncAllViews();
+      showToast(state.weather === 'rainy'
+        ? '🌧️ Bơ đã chọn bộ 4 chặng trong nhà ấm áp cho ngày mưa!'
+        : '🎲 Bơ đã thiết kế xong trọn bộ 4 chặng Giáng sinh!');
+
+      if (scrollToBuilder) {
+        document.getElementById('itinerary-builder-section').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // ==========================================
+    // 6. RENDER TẤM VÉ TỔNG KẾT (THIỆP POSTCARD + 13 EMOJI)
+    // ==========================================
+    function renderTicket() {
+      const timedStops = computeTimedSchedule();
+      document.getElementById('ticket-code').textContent = state.ticketCode;
+      document.getElementById('ticket-time-badge').textContent = `⏰ Đón Bơ: ${state.startTime}`;
+      document.getElementById('ticket-weather-badge').textContent = state.weather === 'rainy'
+        ? '🌧️ Trời mưa (Trong nhà)'
+        : '☀️ Ngày trời đẹp';
+      document.getElementById('ticket-count-badge').textContent = `📍 ${timedStops.length} điểm dừng`;
+
+      // 1. Lời chúc túi mù (luôn hiển thị ở phần đầu thiệp; nếu chưa bốc thì dùng câu mặc định)
+      const wishText = document.getElementById('ticket-wish-text');
+      const displayWish = state.selectedWish
+        ? state.selectedWish.text
+        : 'Đông về gió lạnh ngoài hiên\nChúc Bơ ấm áp, bình yên tháng ngày.';
+      wishText.textContent = `"${displayWish}"`;
+
+      // 2. Khung Polaroid Tranh vẽ của Bơ ngay dưới Mã vé
+      const doodlePreview = document.getElementById('ticket-doodle-preview');
+      const doodleEmpty = document.getElementById('ticket-doodle-empty');
+      if (state.hasDoodle && state.attachDoodle) {
+        doodlePreview.src = document.getElementById('doodle-canvas').toDataURL('image/png');
+        doodlePreview.classList.remove('hidden');
+        doodleEmpty.classList.add('hidden');
+      } else {
+        doodlePreview.classList.add('hidden');
+        doodleEmpty.classList.remove('hidden');
+      }
+
+      // 3. Danh sách các chặng dạng Timeline có số tròn
+      const listEl = document.getElementById('ticket-items-list');
+      listEl.innerHTML = '';
+
+      if (timedStops.length === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-4 px-3 rounded-2xl bg-avocadoLight/60 border border-dashed border-avocadoMedium text-xs font-semibold text-peppermint">
+            🥑 Bơ hãy chọn trải nghiệm ở Bước 1 &amp; Bước 2 hoặc bấm "🎲 Random cùng xúc xắc Bơ" để điền đầy lộ trình nhé!
+          </div>
+        `;
+      } else {
+        timedStops.forEach((stop, idx) => {
+          const isLast = idx === timedStops.length - 1;
+          const stepNum = idx + 1;
+
+          if (stop.placeId === 'MYSTERY') {
+            listEl.innerHTML += `
+              <div class="relative pl-8">
+                ${!isLast ? '<div class="absolute left-[11px] top-6 bottom-[-10px] w-0.5 border-l-2 border-dashed border-caramel"></div>' : ''}
+                <div class="absolute left-0 top-1 w-6 h-6 rounded-full bg-caramel text-white font-mono text-xs font-bold flex items-center justify-center shadow-sm">${stepNum}</div>
+                <div class="p-3 rounded-2xl bg-caramel/15 border border-caramel flex items-center justify-between gap-2">
+                  <div>
+                    <div class="font-mono text-[11px] font-bold text-caramel mb-0.5">${stop.timeRange} • ${stop.stageLabel}</div>
+                    <div class="font-candy font-bold text-sm sm:text-base text-forestText">🎁 Hộp mù Giáng sinh (Bí mật dành cho Bơ)</div>
+                  </div>
+                  <span class="text-lg">✨</span>
+                </div>
+              </div>
+            `;
+          } else {
+            const isFood = Boolean(stop.place.isCuisineType);
+            listEl.innerHTML += `
+              <div class="relative pl-8">
+                ${!isLast ? '<div class="absolute left-[11px] top-6 bottom-[-10px] w-0.5 border-l-2 border-dashed border-avocadoMedium"></div>' : ''}
+                <div class="absolute left-0 top-1 w-6 h-6 rounded-full bg-peppermint text-white font-mono text-xs font-bold flex items-center justify-center shadow-sm">${stepNum}</div>
+                <div class="p-3 rounded-2xl bg-avocadoLight border border-avocadoMedium flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="font-mono text-[11px] font-bold text-peppermint mb-0.5">${stop.timeRange} • ${stop.stageLabel}</div>
+                    <div class="font-candy font-bold text-sm sm:text-base text-forestText leading-snug">${stop.place.name}</div>
+                    <div class="text-[11px] text-forestText/80 mt-0.5 line-clamp-2">${stop.place.exp}</div>
+                    <div class="text-[11px] font-semibold text-avocadoDark mt-0.5">${isFood ? '🗺️ Khu vực:' : '📍'} ${stop.place.address}</div>
+                  </div>
+                  <a href="${getMapsUrl(stop.place)}" target="_blank" rel="noopener noreferrer" class="self-start sm:self-center shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white border border-avocadoDark/40 text-avocadoDark hover:bg-avocadoDark hover:text-white text-[11px] font-bold transition">
+                    <span>${isFood ? 'Tìm quán' : 'Maps'}</span><span>↗</span>
+                  </a>
+                </div>
+              </div>
+            `;
+          }
+        });
+      }
+
+      // 4. Cụm 2 thẻ đáy (Dự đoán quà & Nhắn nhủ)
+      const bottomExtras = document.getElementById('ticket-bottom-extras');
+      const giftGuessBox = document.getElementById('ticket-gift-guess-box');
+      const giftGuessText = document.getElementById('ticket-gift-guess-text');
+      const noteBox = document.getElementById('ticket-note-box');
+      const noteText = document.getElementById('ticket-note-text');
+
+      const hasGiftGuess = Boolean(state.giftGuess.trim());
+      const hasNote = Boolean(state.note.trim());
+
+      if (hasGiftGuess || hasNote) {
+        bottomExtras.classList.remove('hidden');
+        bottomExtras.classList.toggle('sm:grid-cols-2', hasGiftGuess && hasNote);
+      } else {
+        bottomExtras.classList.add('hidden');
+      }
+
+      if (hasGiftGuess) {
+        giftGuessBox.classList.remove('hidden');
+        giftGuessText.textContent = `"${state.giftGuess.trim()}"`;
+      } else {
+        giftGuessBox.classList.add('hidden');
+      }
+
+      if (hasNote) {
+        noteBox.classList.remove('hidden');
+        noteText.textContent = state.note.trim();
+      } else {
+        noteBox.classList.add('hidden');
+      }
+    }
+
+    // ==========================================
+    // 6.5. LOGIC TÚI MÙ LỜI CHÚC & GÓC HÍ HOÁY
+    // ==========================================
+    function unboxRandomWish() {
+      const pool = BLIND_BAG_WISHES.filter(w => !state.selectedWish || w.id !== state.selectedWish.id);
+      const picked = pool[Math.floor(Math.random() * pool.length)];
+      state.selectedWish = picked;
+      state.hasUnboxedWish = true;
+
+      document.getElementById('blind-bag-stage').classList.add('hidden');
+      document.getElementById('unboxed-wish-card').classList.remove('hidden');
+      document.getElementById('current-wish-text').textContent = `"${picked.text}"`;
+      document.getElementById('all-wishes-drawer').classList.remove('hidden');
+
+      renderAllWishesDrawer();
+      renderTicket();
+      showToast(`🧧 Bơ vừa bốc được ${picked.badge} và đính lên thiệp!`);
+    }
+
+    function selectSpecificWish(wishId) {
+      const found = BLIND_BAG_WISHES.find(w => w.id === wishId);
+      if (!found) return;
+      state.selectedWish = found;
+      document.getElementById('current-wish-text').textContent = `"${found.text}"`;
+      renderAllWishesDrawer();
+      renderTicket();
+      showToast(`✨ Đã đổi lời chúc trên thiệp sang ${found.badge}!`);
+    }
+
+    function renderAllWishesDrawer() {
+      const listEl = document.getElementById('all-wishes-list');
+      listEl.innerHTML = '';
+      BLIND_BAG_WISHES.forEach(w => {
+        const isCurrent = state.selectedWish && state.selectedWish.id === w.id;
+        const item = document.createElement('div');
+        item.className = `p-2.5 rounded-xl border text-xs cursor-pointer transition ${
+          isCurrent
+            ? 'bg-[#FFF4F4] border-peppermint font-semibold'
+            : 'bg-avocadoLight/60 border-avocadoMedium hover:bg-avocadoLight'
+        }`;
+        item.onclick = () => selectSpecificWish(w.id);
+        item.innerHTML = `
+          <div class="flex items-center justify-between mb-0.5">
+            <span class="font-mono font-bold text-[10px] ${isCurrent ? 'text-peppermint' : 'text-avocadoDark'}">${w.badge}</span>
+            <span class="text-[10px] font-bold text-avocadoDark">${isCurrent ? '✓ Đang đính trên thiệp' : 'Chọn gắn lên thiệp'}</span>
+          </div>
+          <p class="text-forestText/85 leading-snug whitespace-pre-line">${w.text}</p>
+        `;
+        listEl.appendChild(item);
+      });
+    }
+
+    document.getElementById('open-blind-bag-btn').addEventListener('click', unboxRandomWish);
+    document.getElementById('re-pick-wish-btn').addEventListener('click', unboxRandomWish);
+
+    document.getElementById('toggle-all-wishes-btn').addEventListener('click', () => {
+      const listEl = document.getElementById('all-wishes-list');
+      const arrow = document.getElementById('wishes-arrow');
+      const isHidden = listEl.classList.contains('hidden');
+      listEl.classList.toggle('hidden', !isHidden);
+      arrow.textContent = isHidden ? '▲' : '▼';
+    });
+
+    // ==========================================
+    // 6.6. LOGIC GIẢI ĐỐ 4 MANH MỐI QUÀ BÍ MẬT
+    // ==========================================
+    function renderGiftRiddleModule() {
+      const countEl = document.getElementById('riddle-unlocked-count');
+      if (countEl) countEl.textContent = state.riddleUnlockedCount;
+
+      const poemContainer = document.getElementById('riddle-poem-lines');
+      if (poemContainer) {
+        poemContainer.innerHTML = '';
+        GIFT_RIDDLES.forEach((item, idx) => {
+          const isUnlocked = idx < state.riddleUnlockedCount;
+          const isEven = idx % 2 === 1;
+          const lineEl = document.createElement('div');
+          lineEl.className = `${isEven ? 'pl-4' : ''} transition-all ${
+            isUnlocked
+              ? 'text-forestText font-bold animate-pop'
+              : 'text-forestText/40 italic font-medium'
+          }`;
+          lineEl.innerHTML = isUnlocked
+            ? `<span class="text-peppermint mr-1">✨</span>${item.poemLine}`
+            : `<span>🔒 Câu ${idx + 1}: ........................................</span>`;
+          poemContainer.appendChild(lineEl);
+        });
+      }
+
+      const qBox = document.getElementById('riddle-question-box');
+      if (!qBox) return;
+
+      if (state.riddleUnlockedCount >= GIFT_RIDDLES.length) {
+        qBox.innerHTML = `
+          <div class="text-center py-2">
+            <div class="text-2xl mb-1">🎉🎁✨</div>
+            <div class="font-candy font-bold text-sm text-avocadoDark">
+              Xuất sắc! Bơ đã mở khóa trọn vẹn cả 4 câu thơ manh mối!
+            </div>
+            <p class="text-[11px] text-forestText/75 mt-1">
+              Giờ Bơ hãy điền thử tên món quà vào ô bên dưới để lưu lên thiệp mời, tới lúc gặp sẽ khui quà thật nhé!
+            </p>
+            <button type="button" id="replay-riddle-btn" class="mt-2 text-[11px] font-bold text-peppermint underline hover:opacity-80">
+              Chơi lại 4 câu hỏi
+            </button>
+          </div>
+        `;
+        const replayBtn = document.getElementById('replay-riddle-btn');
+        if (replayBtn) {
+          replayBtn.addEventListener('click', () => {
+            state.riddleUnlockedCount = 0;
+            renderGiftRiddleModule();
+          });
+        }
+        return;
+      }
+
+      const currentRiddle = GIFT_RIDDLES[state.riddleUnlockedCount];
+
+      if (currentRiddle.isPraiseRunaway) {
+        qBox.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="px-2 py-0.5 rounded-full bg-peppermint text-white font-mono text-[10px] font-bold">
+              THỬ THÁCH CUỐI • 4/4
+            </span>
+            <button type="button" id="riddle-hint-toggle" class="text-[11px] font-bold text-avocadoDark underline hover:text-peppermint">
+              Gợi ý 💡
+            </button>
+          </div>
+          <p class="text-xs sm:text-sm font-bold text-forestText leading-relaxed mb-2">
+            ${currentRiddle.question}
+          </p>
+          <p id="riddle-hint-text" class="hidden text-[11px] text-avocadoDark bg-avocadoLight px-2.5 py-1.5 rounded-xl mb-2">
+            ${currentRiddle.hint}
+          </p>
+          <p id="runaway-tease-msg" class="text-[11px] font-semibold text-peppermint min-h-[16px] mb-2"></p>
+          <div id="runaway-arena" class="relative h-24 w-full rounded-2xl bg-avocadoLight/60 border border-dashed border-avocadoMedium overflow-hidden flex items-center justify-start px-4">
+            <button type="button" id="riddle-yes-btn" class="candy-btn-red px-4 py-2 font-candy font-bold text-xs sm:text-sm z-10">
+              Có chứ! ✨
+            </button>
+            <button type="button" id="riddle-no-btn" style="position: absolute; right: 18px; top: 26px; transition: left 0.16s ease, top 0.16s ease;" class="px-3.5 py-1.5 rounded-full bg-white border-2 border-avocadoMedium text-xs font-candy font-bold text-forestText/75 shadow-[0_2px_0_#C8DFC2] select-none">
+              Không hề 🙈
+            </button>
+          </div>
+        `;
+
+        document.getElementById('riddle-hint-toggle').addEventListener('click', () => {
+          document.getElementById('riddle-hint-text').classList.toggle('hidden');
+        });
+
+        const noBtn = document.getElementById('riddle-no-btn');
+        const arena = document.getElementById('runaway-arena');
+        const teaseEl = document.getElementById('runaway-tease-msg');
+        const teaseLines = [
+          'Ối, nút "Không hề" chạy mất tiêu rồi, sự thật không chối được đâu! 😝',
+          'Nút này bị dính phép thuật Giáng sinh rồi, Bơ bấm "Có chứ! ✨" đi nè!',
+          'Đuổi không kịp đâu nha, Bơ xinh và giỏi thật mà! 🥑✨',
+          'Suýt chạm tới rồi nhưng nút đã dịch chuyển tức thời! 🏃💨'
+        ];
+
+        const dodgeNoButton = (e) => {
+          if (e && e.cancelable) e.preventDefault();
+          const arenaRect = arena.getBoundingClientRect();
+          const btnRect = noBtn.getBoundingClientRect();
+          const maxLeft = Math.max(12, arenaRect.width - btnRect.width - 12);
+          const maxTop = Math.max(8, arenaRect.height - btnRect.height - 8);
+          const minLeft = Math.min(125, maxLeft);
+          const nextLeft = Math.floor(minLeft + Math.random() * Math.max(10, maxLeft - minLeft));
+          const nextTop = Math.floor(8 + Math.random() * Math.max(8, maxTop - 8));
+
+          noBtn.style.right = 'auto';
+          noBtn.style.left = `${nextLeft}px`;
+          noBtn.style.top = `${nextTop}px`;
+          teaseEl.textContent = teaseLines[Math.floor(Math.random() * teaseLines.length)];
+          playSoftBoop();
+        };
+
+        noBtn.addEventListener('mouseenter', dodgeNoButton);
+        noBtn.addEventListener('mouseover', dodgeNoButton);
+        noBtn.addEventListener('touchstart', dodgeNoButton, { passive: false });
+        noBtn.addEventListener('click', dodgeNoButton);
+
+        document.getElementById('riddle-yes-btn').addEventListener('click', () => {
+          playVictoryJingle();
+          launchConfettiBurst();
+          state.riddleUnlockedCount = 4;
+          renderGiftRiddleModule();
+          showToast('🎉 Chuẩn không cần chỉnh! Đã mở khóa trọn bộ 4 câu thơ!');
+        });
+        return;
+      }
+
+      qBox.innerHTML = `
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <span class="px-2 py-0.5 rounded-full bg-avocadoDark text-white font-mono text-[10px] font-bold">
+            CÂU HỎI ${currentRiddle.step}/4
+          </span>
+          <button type="button" id="riddle-hint-toggle" class="text-[11px] font-bold text-avocadoDark underline hover:text-peppermint">
+            Gợi ý 💡
+          </button>
+        </div>
+        <p class="text-xs sm:text-sm font-bold text-forestText leading-relaxed mb-2">
+          ${currentRiddle.question}
+        </p>
+        <p id="riddle-hint-text" class="hidden text-[11px] text-avocadoDark bg-avocadoLight px-2.5 py-1.5 rounded-xl mb-2">
+          ${currentRiddle.hint}
+        </p>
+        <form id="riddle-answer-form" class="flex items-center gap-2">
+          <input id="riddle-answer-input" type="text" placeholder="${currentRiddle.placeholder}" autocomplete="off" class="flex-1 min-w-0 rounded-full bg-white border-2 border-avocadoMedium px-3.5 py-1.5 text-xs text-forestText focus:outline-none focus:border-avocadoDark">
+          <button type="submit" class="candy-btn-green shrink-0 px-3.5 py-1.5 text-xs font-candy font-bold">
+            Mở khóa
+          </button>
+        </form>
+        <p id="riddle-feedback" class="text-[11px] font-semibold text-peppermint mt-1.5 min-h-[16px]"></p>
+      `;
+
+      document.getElementById('riddle-hint-toggle').addEventListener('click', () => {
+        document.getElementById('riddle-hint-text').classList.toggle('hidden');
+      });
+
+      const form = document.getElementById('riddle-answer-form');
+      const input = document.getElementById('riddle-answer-input');
+      const feedback = document.getElementById('riddle-feedback');
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = input.value || '';
+        if (!val.trim()) {
+          feedback.textContent = '🥑 Bơ nhập thử đáp án trước khi bấm Mở khóa nhé!';
+          return;
+        }
+        if (currentRiddle.check(val)) {
+          playChristmasChime(state.riddleUnlockedCount + 4);
+          state.riddleUnlockedCount += 1;
+          renderGiftRiddleModule();
+          showToast(`✨ Chính xác! Đã mở khóa câu thơ thứ ${state.riddleUnlockedCount}!`);
+        } else {
+          playSoftBoop();
+          qBox.classList.remove('animate-shake');
+          void qBox.offsetWidth;
+          qBox.classList.add('animate-shake');
+          feedback.textContent = 'Chưa khớp rồi, Bơ thử lại hoặc bấm "Gợi ý 💡" ở góc trên nha!';
+        }
+      });
+    }
+
+    document.getElementById('gift-guess-input').addEventListener('input', (e) => {
+      state.giftGuess = e.target.value;
+      renderTicket();
+    });
+
+    // Bảng vẽ Góc Hí Hoáy (Whiteboard)
+    const doodleCanvas = document.getElementById('doodle-canvas');
+    const dCtx = doodleCanvas.getContext('2d');
+    let isDrawing = false;
+    let brushColor = '#2B3A2E';
+    let brushSize = 3;
+
+    function initDoodleBoard() {
+      dCtx.fillStyle = '#FFFDF7';
+      dCtx.fillRect(0, 0, doodleCanvas.width, doodleCanvas.height);
+      dCtx.lineCap = 'round';
+      dCtx.lineJoin = 'round';
+    }
+
+    function getDoodleCoords(e) {
+      const rect = doodleCanvas.getBoundingClientRect();
+      const scaleX = doodleCanvas.width / rect.width;
+      const scaleY = doodleCanvas.height / rect.height;
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (clientX - rect.left) * scaleX,
+        y: (clientY - rect.top) * scaleY
+      };
+    }
+
+    function startDoodle(e) {
+      isDrawing = true;
+      document.getElementById('doodle-placeholder').classList.add('hidden');
+      const pos = getDoodleCoords(e);
+      dCtx.beginPath();
+      dCtx.moveTo(pos.x, pos.y);
+    }
+
+    function drawDoodle(e) {
+      if (!isDrawing) return;
+      if (e.cancelable) e.preventDefault();
+      const pos = getDoodleCoords(e);
+      dCtx.strokeStyle = brushColor;
+      dCtx.lineWidth = brushSize;
+      dCtx.lineTo(pos.x, pos.y);
+      dCtx.stroke();
+      state.hasDoodle = true;
+    }
+
+    function endDoodle() {
+      if (!isDrawing) return;
+      isDrawing = false;
+      dCtx.closePath();
+      if (state.hasDoodle) {
+        renderTicket();
+      }
+    }
+
+    doodleCanvas.addEventListener('mousedown', startDoodle);
+    doodleCanvas.addEventListener('mousemove', drawDoodle);
+    window.addEventListener('mouseup', endDoodle);
+
+    doodleCanvas.addEventListener('touchstart', startDoodle, { passive: false });
+    doodleCanvas.addEventListener('touchmove', drawDoodle, { passive: false });
+    window.addEventListener('touchend', endDoodle);
+
+    document.getElementById('attach-doodle-checkbox').addEventListener('change', (e) => {
+      state.attachDoodle = e.target.checked;
+      renderTicket();
+    });
+
+    document.querySelectorAll('#doodle-colors .color-swatch').forEach(btn => {
+      btn.addEventListener('click', () => {
+        brushColor = btn.dataset.color;
+        document.querySelectorAll('#doodle-colors .color-swatch').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    document.querySelectorAll('.brush-size-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        brushSize = parseInt(btn.dataset.size, 10);
+        document.querySelectorAll('.brush-size-btn').forEach(b => {
+          b.className = 'brush-size-btn px-2 py-0.5 rounded-full bg-white text-forestText border border-avocadoMedium text-[10px] font-bold';
+        });
+        btn.className = 'brush-size-btn px-2 py-0.5 rounded-full bg-avocadoDark text-white text-[10px] font-bold';
+      });
+    });
+
+    document.getElementById('clear-doodle-btn').addEventListener('click', () => {
+      initDoodleBoard();
+      state.hasDoodle = false;
+      document.getElementById('doodle-placeholder').classList.remove('hidden');
+      renderTicket();
+      showToast('🧹 Đã làm sạch bảng vẽ hí hoáy!');
+    });
+
+    function syncAllViews() {
+      renderCategorySelector();
+      renderStep2Venues();
+      renderSelectedStagesList();
+      renderTicket();
+    }
+
+    // ==========================================
+    // 7. CÁC SỰ KIỆN NÚT BẤM & XUẤT ẢNH PNG POSTCARD
+    // ==========================================
+    document.getElementById('avo-auto-plan-btn').addEventListener('click', () => autoPlanFourStages(false));
+    document.getElementById('reshuffle-plan-btn').addEventListener('click', () => autoPlanFourStages(true));
+
+    document.getElementById('add-mystery-stop-btn').addEventListener('click', () => {
+      state.itinerary.push({
+        uid: 'mystery_' + Date.now(),
+        placeId: 'MYSTERY'
+      });
+      syncAllViews();
+      showToast('🎁 Đã thêm 1 chặng Hộp mù bí mật!');
+    });
+
+    document.querySelectorAll('#time-pref-group button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.startTime = btn.dataset.time;
+        document.querySelectorAll('#time-pref-group button').forEach(b => {
+          b.classList.toggle('active', b.dataset.time === state.startTime);
+        });
+        syncAllViews();
+      });
+    });
+
+    function setWeatherMode(mode) {
+      state.weather = mode;
+      document.querySelectorAll('[data-weather]').forEach(b => {
+        b.classList.toggle('active', b.dataset.weather === state.weather);
+      });
+      const hintEl = document.getElementById('weather-hint-text');
+      if (state.weather === 'rainy') {
+        hintEl.textContent = 'Trời mưa — tự động ưu tiên các điểm trong nhà, có mái che ấm áp.';
+        showToast('🌧️ Đã chuyển sang chế độ Ngày trời mưa (Ưu tiên trong nhà)');
+      } else {
+        hintEl.textContent = 'Trời đẹp — mở toàn bộ trải nghiệm trong nhà & ngoài trời.';
+        showToast('☀️ Đã chuyển sang chế độ Ngày trời đẹp');
+      }
+      syncAllViews();
+    }
+
+    document.querySelectorAll('[data-weather]').forEach(btn => {
+      btn.addEventListener('click', () => setWeatherMode(btn.dataset.weather));
+    });
+
+    document.getElementById('custom-note').addEventListener('input', (e) => {
+      state.note = e.target.value;
+      renderTicket();
+    });
+
+    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+      const paragraphs = text.split('\n');
+      let currentY = y;
+      paragraphs.forEach((para) => {
+        const words = para.split(' ');
+        let line = '';
+        for (let n = 0; n < words.length; n++) {
+          const testLine = line + words[n] + ' ';
+          const metrics = ctx.measureText(testLine);
+          if (metrics.width > maxWidth && n > 0) {
+            ctx.fillText(line.trim(), x, currentY);
+            line = words[n] + ' ';
+            currentY += lineHeight;
+          } else {
+            line = testLine;
+          }
+        }
+        ctx.fillText(line.trim(), x, currentY);
+        currentY += lineHeight;
+      });
+      return currentY;
+    }
+
+    // Vẽ badge tròn chứa emoji trên Canvas xuất PNG
+    function drawEmojiBadge(ctx, emoji, cx, cy, radius = 16) {
+      ctx.save();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#C8DFC2';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.font = `${Math.round(radius * 1.15)}px sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(emoji, cx, cy + 1);
+      ctx.restore();
+    }
+
+    document.getElementById('download-png-btn').addEventListener('click', () => {
+      const timedStops = computeTimedSchedule();
+      if (timedStops.length === 0) {
+        showToast('🥑 Bơ hãy chọn ít nhất 1 chặng trước khi tải thiệp nhé!');
+        return;
+      }
+
+      const noteStr = state.note.trim();
+      const wishStr = state.selectedWish
+        ? state.selectedWish.text
+        : 'Đông về gió lạnh ngoài hiên\nChúc Bơ ấm áp, bình yên tháng ngày.';
+      const giftGuessStr = state.giftGuess.trim();
+      const includeDoodle = state.hasDoodle && state.attachDoodle;
+      const hasBottomExtras = Boolean(giftGuessStr || noteStr);
+
+      const canvas = document.createElement('canvas');
+      const width = 840;
+      const baseHeight = 460
+        + timedStops.length * 116
+        + (hasBottomExtras ? 105 : 0);
+      canvas.width = width;
+      canvas.height = baseHeight;
+      const c = canvas.getContext('2d');
+
+      // Nền kem vani
+      c.fillStyle = '#FFFDF7';
+      c.fillRect(0, 0, width, baseHeight);
+
+      // Viền kẹo gậy trên & dưới
+      const stripeColors = ['#E63946', '#FFFFFF', '#4A7C59', '#FFFFFF'];
+      for (let x = -40; x < width + 40; x += 24) {
+        c.fillStyle = stripeColors[Math.abs(Math.floor(x / 24)) % stripeColors.length];
+        c.beginPath();
+        c.moveTo(x, 0);
+        c.lineTo(x + 24, 0);
+        c.lineTo(x + 12, 16);
+        c.lineTo(x - 12, 16);
+        c.closePath();
+        c.fill();
+
+        c.beginPath();
+        c.moveTo(x, baseHeight - 16);
+        c.lineTo(x + 24, baseHeight - 16);
+        c.lineTo(x + 12, baseHeight);
+        c.lineTo(x - 12, baseHeight);
+        c.closePath();
+        c.fill();
+      }
+
+      // Khung viền bo góc chính
+      c.strokeStyle = '#C8DFC2';
+      c.lineWidth = 4;
+      c.beginPath();
+      c.roundRect(24, 30, width - 48, baseHeight - 60, 28);
+      c.stroke();
+
+      // Thanh header 5 emoji đầu đoàn (1 -> 5: 🥑 🍌 🐑 🐤 😼)
+      c.fillStyle = '#F4F9F1';
+      c.beginPath();
+      c.roundRect(48, 46, width - 96, 42, 16);
+      c.fill();
+      c.strokeStyle = '#C8DFC2';
+      c.lineWidth = 1.5;
+      c.stroke();
+
+      const topFive = ['🥑', '🍌', '🐑', '🐤', '😼'];
+      topFive.forEach((em, idx) => {
+        drawEmojiBadge(c, em, 76 + idx * 38, 67, 14);
+      });
+
+      c.fillStyle = '#4A7C59';
+      c.font = 'bold 12px monospace';
+      c.textAlign = 'right';
+      c.fillText('✨ HỘI BẠN THẦN TIÊN • 13 CƯ DÂN', width - 66, 71);
+      c.textAlign = 'left';
+
+      // Tiêu đề & Mã vé
+      c.fillStyle = '#E63946';
+      c.font = 'bold 13px monospace';
+      c.fillText('🎄 POSTCARD FOR BƠ • CHRISTMAS 2026', 48, 114);
+
+      c.fillStyle = '#4A7C59';
+      c.font = 'bold 30px sans-serif';
+      c.fillText('Thiệp Mời Bơ Đi Chơi Giáng Sinh', 48, 148);
+
+      // Hộp Mã vé góc phải trên
+      c.fillStyle = '#F4F9F1';
+      c.beginPath();
+      c.roundRect(width - 216, 100, 168, 56, 16);
+      c.fill();
+      c.strokeStyle = '#C8DFC2';
+      c.lineWidth = 2;
+      c.stroke();
+
+      c.fillStyle = '#2B3A2E';
+      c.font = 'bold 11px monospace';
+      c.fillText('MÃ THIỆP MỜI', width - 198, 121);
+      c.fillStyle = '#E63946';
+      c.font = 'bold 19px monospace';
+      c.fillText(state.ticketCode, width - 198, 144);
+
+      // KHỐI POSTCARD 2 CỘT Ở NỬA TRÊN (Y = 170 -> 345)
+      // Cột trái: Lời mời + Lời chúc túi mù (x = 48, w = 486)
+      c.fillStyle = '#F4F9F1';
+      c.beginPath();
+      c.roundRect(48, 170, 486, 68, 16);
+      c.fill();
+      c.strokeStyle = '#C8DFC2';
+      c.lineWidth = 1.5;
+      c.stroke();
+
+      c.fillStyle = '#2B3A2E';
+      c.font = '14px sans-serif';
+      c.fillText('Gửi Bơ 🥑, mời Bơ lên đồ thật ấm để cùng dạo chơi qua các', 64, 196);
+      c.fillText('điểm dừng xinh xắn dưới đây nhé! ✨', 64, 218);
+
+      // Hộp Lời chúc Túi Mù ngay bên dưới lời chào (x = 48, y = 248, w = 486, h = 98)
+      c.fillStyle = '#FFF4F4';
+      c.beginPath();
+      c.roundRect(48, 248, 486, 98, 16);
+      c.fill();
+      c.save();
+      c.setLineDash([6, 5]);
+      c.strokeStyle = '#E63946';
+      c.lineWidth = 2;
+      c.stroke();
+      c.restore();
+
+      c.fillStyle = '#E63946';
+      c.font = 'bold 12px monospace';
+      c.fillText('🧧 LỜI CHÚC TỪ TÚI MÙ GIÁNG SINH:', 64, 271);
+      drawEmojiBadge(c, '🐁', 512, 269, 13);
+
+      c.fillStyle = '#2B3A2E';
+      c.font = 'bold 14px sans-serif';
+      wrapCanvasText(c, `"${wishStr}"`, 64, 296, 440, 21);
+
+      // Cột phải: Khung Polaroid Tranh vẽ của Bơ ngay dưới Mã vé (x = 550, y = 170, w = 242, h = 176)
+      c.save();
+      c.translate(671, 258);
+      c.rotate(0.035); // Nghiêng nhẹ 2 độ kiểu Polaroid
+      c.fillStyle = '#FFFFFF';
+      c.beginPath();
+      c.roundRect(-121, -88, 242, 176, 16);
+      c.fill();
+      c.strokeStyle = '#C8DFC2';
+      c.lineWidth = 2.5;
+      c.stroke();
+
+      // Vùng khung ảnh bên trong Polaroid
+      c.fillStyle = '#FFFDF7';
+      c.fillRect(-109, -74, 218, 122);
+      c.save();
+      c.setLineDash([5, 4]);
+      c.strokeStyle = '#C8DFC2';
+      c.lineWidth = 1.5;
+      c.strokeRect(-109, -74, 218, 122);
+      c.restore();
+
+      if (includeDoodle) {
+        c.drawImage(doodleCanvas, -105, -70, 210, 114);
+      } else {
+        c.font = '28px sans-serif';
+        c.textAlign = 'center';
+        c.fillText('🥑🎨', 0, -14);
+        c.fillStyle = '#7A8B7E';
+        c.font = 'bold 12px sans-serif';
+        c.fillText('Góc ký tên & vẽ của Bơ', 0, 14);
+        c.textAlign = 'left';
+      }
+
+      // Miếng băng dính Washi đỏ ở mép trên Polaroid
+      c.fillStyle = 'rgba(230, 57, 70, 0.82)';
+      c.fillRect(-26, -96, 52, 14);
+
+      c.fillStyle = '#4A7C59';
+      c.font = 'bold 12px sans-serif';
+      c.fillText('🎨 Nét vẽ của Bơ', -105, 70);
+      drawEmojiBadge(c, '🍒', 94, 66, 13);
+      c.restore();
+
+      // Dải thông tin giờ & thời tiết
+      c.fillStyle = '#2B3A2E';
+      c.font = 'bold 14px sans-serif';
+      c.fillText(`⏰ Đón Bơ lúc: ${state.startTime}   •   ${state.weather === 'rainy' ? '🌧️ Trời mưa (Trong nhà)' : '☀️ Ngày trời đẹp'}   •   📍 ${timedStops.length} điểm dừng`, 48, 376);
+
+      // Đường xé vé có gắn 3 emoji ở giữa (8, 9, 10: 🍅 🥚 🌸)
+      c.save();
+      c.setLineDash([10, 8]);
+      c.strokeStyle = '#D4A373';
+      c.lineWidth = 2.5;
+      c.beginPath();
+      c.moveTo(48, 400);
+      c.lineTo(width - 48, 400);
+      c.stroke();
+      c.restore();
+
+      drawEmojiBadge(c, '🍅', width / 2 - 34, 400, 14);
+      drawEmojiBadge(c, '🥚', width / 2, 400, 14);
+      drawEmojiBadge(c, '🌸', width / 2 + 34, 400, 14);
+
+      // LỘ TRÌNH TIMELINE CÁC CHẶNG
+      let curY = 426;
+      timedStops.forEach((stop, idx) => {
+        const isLast = idx === timedStops.length - 1;
+
+        // Đường nối timeline dọc
+        if (!isLast) {
+          c.save();
+          c.setLineDash([5, 5]);
+          c.strokeStyle = '#C8DFC2';
+          c.lineWidth = 2.5;
+          c.beginPath();
+          c.moveTo(66, curY + 34);
+          c.lineTo(66, curY + 114);
+          c.stroke();
+          c.restore();
+        }
+
+        // Vòng tròn số thứ tự chặng
+        c.fillStyle = stop.placeId === 'MYSTERY' ? '#D4A373' : '#E63946';
+        c.beginPath();
+        c.arc(66, curY + 22, 14, 0, Math.PI * 2);
+        c.fill();
+        c.fillStyle = '#FFFFFF';
+        c.font = 'bold 13px monospace';
+        c.textAlign = 'center';
+        c.fillText(`${idx + 1}`, 66, curY + 27);
+        c.textAlign = 'left';
+
+        // Thẻ nội dung chặng
+        c.fillStyle = stop.placeId === 'MYSTERY' ? '#FDF6EC' : '#F4F9F1';
+        c.beginPath();
+        c.roundRect(92, curY, width - 140, 102, 18);
+        c.fill();
+        c.strokeStyle = stop.placeId === 'MYSTERY' ? '#D4A373' : '#C8DFC2';
+        c.lineWidth = 2;
+        c.stroke();
+
+        c.fillStyle = '#E63946';
+        c.font = 'bold 13px monospace';
+        c.fillText(`${stop.timeRange}  •  ${stop.stageLabel}`, 110, curY + 24);
+
+        if (stop.placeId === 'MYSTERY') {
+          c.fillStyle = '#2B3A2E';
+          c.font = 'bold 18px sans-serif';
+          c.fillText('🎁 Hộp mù Giáng sinh (Bí mật dành cho Bơ)', 110, curY + 52);
+          c.fillStyle = '#D4A373';
+          c.font = '600 13px sans-serif';
+          c.fillText('✨ Điểm dừng bất ngờ được chuẩn bị riêng', 110, curY + 78);
+        } else {
+          const isFood = Boolean(stop.place.isCuisineType);
+          c.fillStyle = '#2B3A2E';
+          c.font = 'bold 18px sans-serif';
+          c.fillText(stop.place.name, 110, curY + 50);
+          c.fillStyle = '#556658';
+          c.font = '13px sans-serif';
+          c.fillText(stop.place.exp.slice(0, 64), 110, curY + 71);
+          c.fillStyle = '#4A7C59';
+          c.font = 'bold 13px sans-serif';
+          c.fillText(`${isFood ? '🗺️ Khu vực:' : '📍'} ${stop.place.address}`, 110, curY + 91);
+        }
+
+        curY += 116;
+      });
+
+      // CỤM 2 THẺ ĐÁY: DỰ ĐOÁN QUÀ & NHẮN NHỦ THÊM
+      if (hasBottomExtras) {
+        if (giftGuessStr && noteStr) {
+          const boxW = (width - 112) / 2;
+          // Thẻ trái: Dự đoán quà
+          c.fillStyle = '#F4F9F1';
+          c.beginPath();
+          c.roundRect(48, curY, boxW, 78, 16);
+          c.fill();
+          c.strokeStyle = '#4A7C59';
+          c.lineWidth = 2;
+          c.stroke();
+          c.fillStyle = '#4A7C59';
+          c.font = 'bold 12px monospace';
+          c.fillText('🎁 DỰ ĐOÁN QUÀ BÍ MẬT:', 64, curY + 26);
+          c.fillStyle = '#E63946';
+          c.font = 'bold 15px sans-serif';
+          c.fillText(`"${giftGuessStr.slice(0, 34) + (giftGuessStr.length > 34 ? '...' : '')}"`, 64, curY + 54);
+
+          // Thẻ phải: Nhắn nhủ thêm
+          const rightX = 48 + boxW + 16;
+          c.fillStyle = '#FDF6EC';
+          c.beginPath();
+          c.roundRect(rightX, curY, boxW, 78, 16);
+          c.fill();
+          c.strokeStyle = '#D4A373';
+          c.lineWidth = 2;
+          c.stroke();
+          c.fillStyle = '#4A7C59';
+          c.font = 'bold 12px monospace';
+          c.fillText('🍪 NHẮN NHỦ CỦA BƠ:', rightX + 16, curY + 26);
+          c.fillStyle = '#2B3A2E';
+          c.font = '14px sans-serif';
+          c.fillText(noteStr.slice(0, 36) + (noteStr.length > 36 ? '...' : ''), rightX + 16, curY + 54);
+        } else if (giftGuessStr) {
+          c.fillStyle = '#F4F9F1';
+          c.beginPath();
+          c.roundRect(48, curY, width - 96, 78, 16);
+          c.fill();
+          c.strokeStyle = '#4A7C59';
+          c.lineWidth = 2;
+          c.stroke();
+          c.fillStyle = '#4A7C59';
+          c.font = 'bold 12px monospace';
+          c.fillText('🎁 DỰ ĐOÁN QUÀ BÍ MẬT CỦA BƠ:', 64, curY + 26);
+          c.fillStyle = '#E63946';
+          c.font = 'bold 15px sans-serif';
+          c.fillText(`"${giftGuessStr.slice(0, 72) + (giftGuessStr.length > 72 ? '...' : '')}"`, 64, curY + 54);
+        } else if (noteStr) {
+          c.fillStyle = '#FDF6EC';
+          c.beginPath();
+          c.roundRect(48, curY, width - 96, 78, 16);
+          c.fill();
+          c.strokeStyle = '#D4A373';
+          c.lineWidth = 2;
+          c.stroke();
+          c.fillStyle = '#4A7C59';
+          c.font = 'bold 12px monospace';
+          c.fillText('🍪 NHẮN NHỦ THÊM CỦA BƠ:', 64, curY + 26);
+          c.fillStyle = '#2B3A2E';
+          c.font = '15px sans-serif';
+          c.fillText(noteStr.slice(0, 75) + (noteStr.length > 75 ? '...' : ''), 64, curY + 54);
+        }
+        curY += 94;
+      }
+
+      // Chân thiệp & Bộ 3 chốt sổ (11 -> 13: 🦄 🐦 🐖)
+      c.fillStyle = '#7A8B7E';
+      c.font = 'bold 13px monospace';
+      c.fillText('TIỆM BƠ GIÁNG SINH • HÀ NỘI', 48, baseHeight - 40);
+
+      drawEmojiBadge(c, '🦄', width - 210, baseHeight - 45, 13);
+      drawEmojiBadge(c, '🐦', width - 178, baseHeight - 45, 13);
+      drawEmojiBadge(c, '🐖', width - 146, baseHeight - 45, 13);
+
+      c.fillStyle = '#E63946';
+      c.font = 'bold 13px monospace';
+      c.fillText('MERRY XMAS! 🎄', width - 124, baseHeight - 40);
+
+      const link = document.createElement('a');
+      link.download = `Thiep-Moi-Bo-${state.ticketCode}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+
+      showToast('📸 Đã tải ảnh Thiệp Mời Bơ về máy!');
+    });
+
+    document.getElementById('copy-text-btn').addEventListener('click', () => {
+      const timedStops = computeTimedSchedule();
+      if (timedStops.length === 0) {
+        showToast('🥑 Bơ hãy chọn ít nhất 1 chặng trước khi sao chép nhé!');
+        return;
+      }
+
+      let lines = [
+        `🎄 THIỆP MỜI BƠ ĐI CHƠI GIÁNG SINH (${state.ticketCode}) 🥑`,
+        `Chào Bơ, mời Bơ lên đồ thật ấm để cùng đi dạo theo lịch trình Bơ đã chọn nhé!`,
+        `⏰ Đón Bơ lúc: ${state.startTime} (${state.weather === 'rainy' ? 'Ngày trời mưa - Trong nhà' : 'Ngày trời đẹp'})`,
+        '------------------------'
+      ];
+
+      timedStops.forEach((stop) => {
+        if (stop.placeId === 'MYSTERY') {
+          lines.push(`• ${stop.timeRange} (${stop.stageLabel}): 🎁 Hộp mù Giáng sinh (Bí mật dành cho Bơ)`);
+        } else {
+          const isFood = Boolean(stop.place.isCuisineType);
+          lines.push(`• ${stop.timeRange} (${stop.stageLabel}): ${stop.place.name}`);
+          lines.push(`   ✨ ${stop.place.exp}`);
+          lines.push(`   ${isFood ? '🗺️ Khu vực gợi ý:' : '📍'} ${stop.place.address}`);
+        }
+      });
+
+      if (state.selectedWish) {
+        lines.push('------------------------');
+        lines.push(`🧧 Lời chúc túi mù: "${state.selectedWish.text}"`);
+      }
+
+      if (state.giftGuess.trim()) {
+        lines.push(`🎁 Dự đoán quà bí mật của Bơ: "${state.giftGuess.trim()}"`);
+      }
+
+      if (state.note.trim()) {
+        lines.push(`🍪 Ghi chú của Bơ: ${state.note.trim()}`);
+      }
+
+      const tempArea = document.createElement('textarea');
+      tempArea.value = lines.join('\n');
+      tempArea.style.position = 'fixed';
+      tempArea.style.left = '-9999px';
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempArea);
+
+      showToast('📋 Đã sao chép thiệp mời & lịch trình để gửi!');
+    });
+
+    document.getElementById('reset-all-btn').addEventListener('click', () => {
+      state.itinerary = [];
+      state.selectedCategories = ['workshop', 'cafe'];
+      state.activeSubFilter = 'all';
+      state.searchQuery = '';
+      state.note = '';
+      state.selectedWish = null;
+      state.hasUnboxedWish = false;
+      state.riddleUnlockedCount = 0;
+      state.giftGuess = '';
+      state.hasDoodle = false;
+      document.getElementById('custom-note').value = '';
+      document.getElementById('gift-guess-input').value = '';
+      document.getElementById('blind-bag-stage').classList.remove('hidden');
+      document.getElementById('unboxed-wish-card').classList.add('hidden');
+      document.getElementById('all-wishes-drawer').classList.add('hidden');
+      renderGiftRiddleModule();
+      initDoodleBoard();
+      document.getElementById('doodle-placeholder').classList.remove('hidden');
+      syncAllViews();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('🔄 Đã đặt lại lựa chọn ban đầu!');
+    });
+
+    let toastTimer;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-message').textContent = msg;
+      box.classList.remove('opacity-0', 'translate-y-4');
+      box.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('opacity-0', 'translate-y-4');
+        box.classList.remove('opacity-100', 'translate-y-0');
+      }, 2600);
+    }
+
+    // ==========================================
+    // 8. HIỆU ỨNG TUYẾT & CỐM KẸO PASTEL
+    // ==========================================
+    const snowCanvas = document.getElementById('snow-canvas');
+    const sCtx = snowCanvas.getContext('2d');
+    let snowOn = true;
+    let flakes = [];
+
+    const COLORS = [
+      'rgba(255, 255, 255, 0.85)',
+      'rgba(230, 57, 70, 0.25)',
+      'rgba(74, 124, 89, 0.25)',
+      'rgba(212, 163, 115, 0.3)'
+    ];
+
+    function resizeSnow() {
+      snowCanvas.width = window.innerWidth;
+      snowCanvas.height = window.innerHeight;
+    }
+
+    function initFlakes() {
+      flakes = [];
+      const count = Math.min(40, Math.floor(window.innerWidth / 25));
+      for (let i = 0; i < count; i++) {
+        flakes.push({
+          x: Math.random() * snowCanvas.width,
+          y: Math.random() * snowCanvas.height,
+          r: Math.random() * 3.2 + 2,
+          speed: Math.random() * 0.9 + 0.4,
+          color: COLORS[Math.floor(Math.random() * COLORS.length)]
+        });
+      }
+    }
+
+    function animateSnow() {
+      sCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      if (!snowOn) return;
+
+      for (let f of flakes) {
+        sCtx.fillStyle = f.color;
+        sCtx.beginPath();
+        sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        sCtx.fill();
+
+        f.y += f.speed;
+        f.x += Math.sin(f.y * 0.015) * 0.35;
+        if (f.y > snowCanvas.height + 10) {
+          f.y = -10;
+          f.x = Math.random() * snowCanvas.width;
+        }
+      }
+      requestAnimationFrame(animateSnow);
+    }
+
+    document.getElementById('toggle-snow-btn').addEventListener('click', () => {
+      snowOn = !snowOn;
+      document.getElementById('snow-icon').textContent = snowOn ? '❄️' : '⏸️';
+      if (snowOn) animateSnow();
+      else sCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+    });
+
+    window.addEventListener('resize', () => {
+      resizeSnow();
+      initFlakes();
+    });
+
+    window.onload = function () {
+      resizeSnow();
+      initFlakes();
+      animateSnow();
+      initDoodleBoard();
+      renderGiftRiddleModule();
+      syncAllViews();
+      if (ENABLE_UNLOCK_ON_LOAD) {
+        initUnlockGame();
+      }
+    };
+  </script>
+</body>
+</html>
