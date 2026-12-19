@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tiệm Bơ Giáng Sinh 🥑🎄</title>
+  <link rel="icon" type="image/jpeg" href="https://i.ibb.co/hxD7Whwv/870931090-1691901439165770-5221878545970746127-n-1.jpg">
 
   <!-- Google Fonts: Quicksand, Be Vietnam Pro, Space Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -66,7 +67,6 @@
       font-family: 'Quicksand', sans-serif;
     }
 
-    /* Thanh sọc kẹo gậy (Candy Cane Stripe) */
     .candy-stripe-bar {
       height: 10px;
       width: 100%;
@@ -98,7 +98,6 @@
       box-shadow: 0 8px 0 #C8DFC2;
     }
 
-    /* Thẻ chọn dạng sticker kẹo dẻo */
     .sticker-card {
       background-color: var(--bg-card);
       border: 2px solid #D5E6D0;
@@ -130,7 +129,6 @@
       box-shadow: 0 2px 0 var(--shadow-red);
     }
 
-    /* Ô checkbox kiểu bài kiểm tra gọn gàng cho Ẩm thực & Charity */
     .quiz-option-row {
       background-color: #F4F9F1;
       border: 2px solid #D5E6D0;
@@ -152,7 +150,6 @@
       box-shadow: 0 3px 0 #B52A36;
     }
 
-    /* Nút bấm kẹo tròn */
     .candy-btn-red {
       background-color: var(--accent-red);
       color: #FFFFFF;
@@ -251,7 +248,6 @@
       animation: hintPulse 0.8s ease-in-out 2;
     }
 
-    /* Mũ Noel tí hon đội trên ô emoji đã mở khóa */
     .mini-santa-hat {
       position: absolute;
       top: -11px;
@@ -283,7 +279,6 @@
     .ticket-divider::before { left: -24px; }
     .ticket-divider::after { right: -24px; }
 
-    /* Khung Polaroid & Băng dính Washi trên Thiệp */
     .polaroid-card {
       background: #FFFFFF;
       border: 2px solid #D5E6D0;
@@ -322,21 +317,25 @@
     }
 
     .color-swatch {
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
       border-radius: 999px;
       border: 2px solid #FFFFFF;
       box-shadow: 0 0 0 1.5px #C8DFC2;
       cursor: pointer;
-      transition: transform 0.15s ease;
+      transition: transform 0.14s ease;
+      flex-shrink: 0;
+    }
+
+    .color-swatch:hover {
+      transform: scale(1.12);
     }
 
     .color-swatch.active {
-      transform: scale(1.2);
-      box-shadow: 0 0 0 2px #E63946;
+      transform: scale(1.22);
+      box-shadow: 0 0 0 2.5px #E63946;
     }
 
-    /* Emoji keycap trong màn mở khóa */
     .emoji-key-btn {
       background-color: #FFFDF7;
       border: 2.5px solid #C8DFC2;
@@ -387,16 +386,11 @@
 </head>
 <body class="antialiased selection:bg-peppermint selection:text-white">
 
-  <!-- Canvas Tuyết & Cốm Kẹo Pastel -->
   <canvas id="snow-canvas"></canvas>
-  <!-- Canvas Pháo Giấy Chúc Mừng Mở Khóa -->
   <canvas id="confetti-canvas"></canvas>
 
-  <!-- ========================================================= -->
-  <!-- MÀN HÌNH MỞ KHÓA THIỆP: MẬT MÃ HỘI BẠN THÚ & TRÁI CÂY     -->
-  <!-- ========================================================= -->
+  <!-- MÀN HÌNH MỞ KHÓA THIỆP -->
   <div id="unlock-overlay" class="hidden fixed inset-0 z-[70] bg-vanilla/95 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto transition-opacity duration-500">
-    <!-- Nút Bỏ qua mở khóa ở góc trên bên phải -->
     <button id="skip-unlock-btn" type="button" class="fixed top-4 right-4 z-[80] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/95 hover:bg-avocadoLight border-2 border-avocadoMedium text-xs font-candy font-bold text-forestText/80 hover:text-avocadoDark shadow-[0_3px_0_#C8DFC2] active:translate-y-0.5 transition">
       <span>Bỏ qua mở khóa</span>
       <span>➔</span>
@@ -405,7 +399,6 @@
     <div id="unlock-card-box" class="w-full max-w-2xl my-auto">
       <div class="candy-border-box">
         <div class="bg-vanilla rounded-[22px] p-5 sm:p-7 relative overflow-hidden">
-          <!-- Trang trí góc -->
           <div class="absolute top-3 left-4 text-lg opacity-70 select-none">🎄</div>
           <div class="absolute bottom-3 right-4 text-lg opacity-70 select-none">🍬</div>
 
@@ -422,7 +415,6 @@
             </p>
           </div>
 
-          <!-- Thanh trạng thái & Lời bình vui -->
           <div class="flex flex-wrap items-center justify-between gap-2 bg-avocadoLight/90 border border-avocadoMedium rounded-2xl px-3.5 py-2.5 mb-4">
             <div class="flex items-center gap-2 min-w-0">
               <span id="unlock-clue-icon" class="text-lg shrink-0">🥑</span>
@@ -440,28 +432,22 @@
             </div>
           </div>
 
-          <!-- 13 Ô Trống Đánh Số (1 -> 13) -->
           <div class="bg-avocadoLight/60 border-2 border-dashed border-avocadoMedium rounded-2xl p-3 sm:p-4 mb-4">
-            <div id="unlock-slots-grid" class="grid grid-cols-5 sm:grid-cols-7 gap-2 sm:gap-2.5 justify-items-center">
-              <!-- Render 13 ô bằng JS -->
-            </div>
+            <div id="unlock-slots-grid" class="grid grid-cols-5 sm:grid-cols-7 gap-2 sm:gap-2.5 justify-items-center"></div>
           </div>
 
-          <!-- Bàn phím 13 Emoji đã xáo trộn -->
           <div>
             <div class="text-center text-[11px] font-candy font-bold text-avocadoDark/80 mb-2">
               👇 Bấm chọn lần lượt từng cư dân bên dưới:
             </div>
-            <div id="unlock-shuffled-grid" class="grid grid-cols-5 sm:grid-cols-7 gap-2 sm:gap-2.5 justify-items-center">
-              <!-- Render 13 nút emoji bằng JS -->
-            </div>
+            <div id="unlock-shuffled-grid" class="grid grid-cols-5 sm:grid-cols-7 gap-2 sm:gap-2.5 justify-items-center"></div>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Thanh điều hướng trên cùng (Trải rộng toàn màn hình) -->
+  <!-- Thanh điều hướng trên cùng -->
   <header class="sticky top-0 z-50 w-full bg-vanilla/95 backdrop-blur-md border-b-2 border-avocadoMedium/70">
     <div class="candy-stripe-bar"></div>
     <div class="w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2">
@@ -487,23 +473,20 @@
     </div>
   </header>
 
-  <!-- MAIN CONTAINER: TRẢI RỘNG TOÀN MÀN HÌNH, CHIA ĐÔI TỶ LỆ ~6:4 (7 CỘT TRÁI : 5 CỘT PHẢI) -->
+  <!-- MAIN CONTAINER -->
   <main class="relative z-10 w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-20">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 xl:gap-8 items-start">
 
-      <!-- ========================================================= -->
-      <!-- CỘT TRÁI (TỶ LỆ 6 - lg:col-span-7): ĐỊA ĐIỂM & CHẶNG       -->
-      <!-- ========================================================= -->
+      <!-- CỘT TRÁI -->
       <div id="left-places-column" class="lg:col-span-7 space-y-6">
 
-        <!-- 1. THIỆP MỞ ĐẦU (HERO) -->
+        <!-- 1. HERO -->
         <section class="text-center py-6 px-5 sm:px-7 bg-avocadoLight/85 border-2 border-avocadoMedium rounded-[28px] shadow-[0_6px_0_#C8DFC2] relative overflow-hidden">
           <div class="absolute top-3 left-4 text-xl opacity-75 select-none">🍬</div>
           <div class="absolute top-3 right-4 text-xl opacity-75 select-none">✨</div>
           <div class="absolute bottom-3 left-5 text-lg opacity-65 select-none">🎄</div>
           <div class="absolute bottom-3 right-5 text-lg opacity-65 select-none">🍪</div>
 
-          <!-- Linh vật Bơ Noel SVG -->
           <div class="flex justify-center mb-2.5">
             <div class="avo-mascot-float inline-block">
               <svg width="96" height="106" viewBox="0 0 140 155" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Quả Bơ Giáng Sinh">
@@ -547,7 +530,6 @@
             Bơ chọn các trải nghiệm ở cột bên trái này — tấm <strong>Thiệp Mời</strong> bên phải sẽ tự động cập nhật ngay lập tức, kèm <strong>Túi Mù Lời Chúc</strong> và <strong>Góc Hí Hoáy</strong> để Bơ trang trí!
           </p>
 
-          <!-- Nút chuyển nhanh Thời tiết ngay tại Hero -->
           <div class="flex flex-wrap items-center justify-center gap-2 mb-4">
             <div class="inline-flex items-center gap-1.5 bg-white/90 px-2.5 py-1.5 rounded-full border border-avocadoMedium" id="hero-weather-group">
               <button type="button" data-weather="sunny" class="candy-pill-toggle active px-3 py-1 text-xs font-bold">
@@ -570,7 +552,7 @@
           </div>
         </section>
 
-        <!-- 2. BƯỚC 1: CHỌN CÁC NHÓM HOẠT ĐỘNG MUỐN ĐI -->
+        <!-- 2. BƯỚC 1 & BƯỚC 2 -->
         <section id="explorer-section" class="scroll-mt-20">
           <div class="bg-white/95 border-2 border-avocadoMedium rounded-[26px] p-5 shadow-[0_5px_0_#C8DFC2]">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -590,16 +572,10 @@
               </button>
             </div>
 
-            <!-- Lưới chọn các nhóm hoạt động (3 cột x 3 hàng cho 9 nhóm) -->
-            <div id="category-selector-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mt-3">
-              <!-- Render bằng JS -->
-            </div>
+            <div id="category-selector-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mt-3"></div>
           </div>
 
-          <!-- BƯỚC 2: TÁCH TỪNG MỤC RIÊNG THEO TỪNG NHÓM BƠ ĐÃ CHỌN -->
-          <div id="step2-venues-wrapper" class="mt-5 space-y-5">
-            <!-- Render bằng JS -->
-          </div>
+          <div id="step2-venues-wrapper" class="mt-5 space-y-5"></div>
         </section>
 
         <!-- 3. BẢNG LẮP RÁP CÁC CHẶNG HÀNH TRÌNH -->
@@ -627,7 +603,6 @@
             </div>
           </div>
 
-          <!-- Tùy chọn giờ xuất phát -->
           <div class="mt-4 mb-3 flex flex-wrap items-center justify-between gap-2 bg-avocadoLight/60 p-3 rounded-2xl border border-avocadoMedium/70">
             <span class="text-xs font-bold text-avocadoDark">⏰ Khung giờ xuất phát:</span>
             <div class="flex flex-wrap gap-2" id="time-pref-group">
@@ -640,7 +615,6 @@
             </div>
           </div>
 
-          <!-- Tùy chọn thời tiết -->
           <div class="mb-4 flex flex-wrap items-center justify-between gap-2 bg-avocadoLight/60 p-3 rounded-2xl border border-avocadoMedium/70">
             <div>
               <span class="text-xs font-bold text-avocadoDark">🌦️ Dự báo thời tiết:</span>
@@ -656,12 +630,8 @@
             </div>
           </div>
 
-          <!-- Danh sách các chặng đã ghép -->
-          <div id="selected-stages-list" class="space-y-2.5">
-            <!-- Render bằng JS -->
-          </div>
+          <div id="selected-stages-list" class="space-y-2.5"></div>
 
-          <!-- Ghi chú nhỏ -->
           <div class="mt-4 pt-3 border-t border-dashed border-avocadoMedium">
             <label for="custom-note" class="flex items-center gap-1.5 font-candy font-bold text-xs sm:text-sm text-avocadoDark mb-1.5">
               <span>🍪</span>
@@ -672,19 +642,15 @@
         </section>
 
       </div>
-      <!-- END CỘT TRÁI (6 PHẦN) -->
 
-      <!-- ========================================================= -->
-      <!-- CỘT PHẢI (TỶ LỆ 4 - lg:col-span-5): THIỆP MỜI, TÚI MÙ & HÍ HOÁY -->
-      <!-- ========================================================= -->
+      <!-- CỘT PHẢI -->
       <aside id="right-card-column" class="lg:col-span-5 lg:sticky lg:top-[68px] lg:max-h-[calc(100vh-84px)] lg:overflow-y-auto lg:pr-1 space-y-5 scroll-mt-20">
 
-        <!-- 1. TẤM VÉ GIÁNG SINH (THIỆP MỜI POSTCARD + 13 CƯ DÂN EMOJI) -->
+        <!-- 1. TẤM VÉ GIÁNG SINH -->
         <section id="ticket-section">
           <div class="candy-border-box">
             <div class="bg-vanilla rounded-[22px] p-4 sm:p-5 relative overflow-hidden">
 
-              <!-- DẢI DIỄU HÀNH 5 CƯ DÂN ĐẦU ĐOÀN (1 -> 5) Ở ĐỈNH THIỆP -->
               <div class="flex items-center justify-between gap-1 px-2 py-1.5 mb-3 rounded-2xl bg-avocadoLight/90 border border-avocadoMedium/80">
                 <div class="flex items-center gap-1.5">
                   <span class="emoji-sticker-badge w-6 h-6 text-xs" title="1. Bơ Trưởng Đoàn">🥑</span>
@@ -698,7 +664,6 @@
                 </span>
               </div>
 
-              <!-- TIÊU ĐỀ + MÃ VÉ -->
               <div class="flex items-start justify-between gap-2 pb-3">
                 <div class="min-w-0">
                   <div class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-peppermint text-white font-mono text-[9px] font-bold tracking-wider mb-1">
@@ -715,17 +680,14 @@
                 </div>
               </div>
 
-              <!-- KHỐI BƯU THIẾP 2 CỘT: (TRÁI: LỜI MỜI + LỜI CHÚC TÚI MÙ | PHẢI: POLAROID TRANH BƠ VẼ) -->
               <div class="grid grid-cols-12 gap-3 items-stretch mb-3">
-                <!-- Cột trái (7/12): Lời mời + Ô Lời chúc Túi Mù (để trống mặc định cho tới khi Bơ bốc) -->
                 <div class="col-span-7 flex flex-col justify-between gap-2">
                   <div class="p-2.5 rounded-2xl bg-avocadoLight/90 border border-avocadoMedium">
                     <p class="text-[11px] sm:text-xs text-forestText leading-relaxed">
-                      Gửi <strong>Bơ</strong> 🥑, mời Bơ lên đồ thật ấm để cùng dạo chơi qua các điểm dừng xinh xắn dưới đây nhé! ✨
+                      Gửi <strong>Bơ thương mến</strong> 🥑, Giáng sinh đến ruiiiii, anh mong là minh cùng mặc ấm roi mình đón giáng sinh cùng nhau nhennnnnn ✨
                     </p>
                   </div>
 
-                  <!-- Ô Lời chúc Túi Mù đặt nổi bật ngay nửa trên thiệp -->
                   <div id="ticket-wish-box" class="p-2.5 rounded-2xl bg-[#FFF4F4]/70 border-2 border-dashed border-peppermint/45 relative flex-1 flex flex-col justify-center">
                     <div class="flex items-center justify-between gap-1 mb-0.5">
                       <span class="text-[9px] font-mono font-bold text-peppermint">🧧 LỜI CHÚC TÚI MÙ:</span>
@@ -737,7 +699,6 @@
                   </div>
                 </div>
 
-                <!-- Cột phải (5/12): Khung ảnh Polaroid Tranh vẽ của Bơ ngay dưới Mã vé -->
                 <div class="col-span-5 flex flex-col">
                   <div id="ticket-doodle-box" class="polaroid-card relative flex-1 flex flex-col justify-between">
                     <div class="washi-tape"></div>
@@ -758,14 +719,12 @@
                 </div>
               </div>
 
-              <!-- Dải thông tin thời gian, thời tiết, số điểm dừng -->
               <div class="flex flex-wrap items-center gap-1.5 text-[10px] sm:text-[11px] font-semibold text-avocadoDark">
                 <span id="ticket-time-badge" class="inline-block px-2.5 py-0.5 rounded-full bg-avocadoLight border border-avocadoMedium">⏰ 15:30</span>
                 <span id="ticket-weather-badge" class="inline-block px-2.5 py-0.5 rounded-full bg-avocadoLight border border-avocadoMedium">☀️ Trời đẹp</span>
                 <span id="ticket-count-badge" class="inline-block px-2.5 py-0.5 rounded-full bg-avocadoLight border border-avocadoMedium">📍 0 điểm dừng</span>
               </div>
 
-              <!-- Đường xé vé có gắn sticker 🍅 🥚 🌸 -->
               <div class="relative my-3.5">
                 <div class="ticket-divider !my-0"></div>
                 <div class="absolute -top-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-vanilla px-2.5 py-0.5 rounded-full border border-caramel/60 text-xs shadow-sm select-none">
@@ -775,12 +734,8 @@
                 </div>
               </div>
 
-              <!-- Danh sách các chặng trên thiệp mời dạng Timeline -->
-              <div id="ticket-items-list" class="space-y-2.5">
-                <!-- Render bằng JS -->
-              </div>
+              <div id="ticket-items-list" class="space-y-2.5"></div>
 
-              <!-- Cụm 2 thẻ đáy: Dự đoán quà bí mật & Nhắn nhủ thêm -->
               <div id="ticket-bottom-extras" class="hidden mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <div id="ticket-gift-guess-box" class="hidden p-2.5 rounded-2xl bg-[#F4F9F1] border-2 border-dashed border-avocadoDark/60">
                   <div class="text-[9px] font-mono font-bold text-avocadoDark mb-0.5">🎁 DỰ ĐOÁN QUÀ BÍ MẬT:</div>
@@ -793,7 +748,6 @@
                 </div>
               </div>
 
-              <!-- Chân thiệp: Bộ 3 chốt sổ (11 -> 13: Kỳ Lân, Chim Xanh, Heo Hồng) -->
               <div class="mt-4 pt-2.5 border-t border-dashed border-avocadoMedium flex items-center justify-between gap-2 text-[10px] font-mono text-forestText/65">
                 <span>TIỆM BƠ GIÁNG SINH • HÀ NỘI</span>
                 <div class="flex items-center gap-1">
@@ -806,7 +760,6 @@
             </div>
           </div>
 
-          <!-- Nút xuất ảnh PNG & Copy Text -->
           <div class="mt-3.5 flex flex-wrap items-center justify-center gap-2">
             <button id="download-png-btn" type="button" class="candy-btn-red inline-flex items-center gap-1.5 px-4 py-2 text-xs font-candy font-bold">
               <span>📸 Tải ảnh Vé (PNG)</span>
@@ -834,7 +787,6 @@
             Bấm bốc 1 túi mù bí mật — lời chúc bốc được sẽ tự động đính lên thiệp mời phía trên!
           </p>
 
-          <!-- Khu vực bốc túi mù -->
           <div id="blind-bag-stage" class="text-center p-3.5 rounded-2xl bg-avocadoLight/80 border-2 border-dashed border-caramel">
             <button id="open-blind-bag-btn" type="button" class="blind-bag-btn candy-btn-red inline-flex items-center gap-2 px-4 py-2.5 font-candy font-bold text-xs sm:text-sm">
               <span class="text-base">🧧</span>
@@ -845,7 +797,6 @@
             </p>
           </div>
 
-          <!-- Kết quả lời chúc đã bốc -->
           <div id="unboxed-wish-card" class="hidden p-3 rounded-2xl bg-[#FFF6F6] border-2 border-peppermint/60">
             <div class="flex items-center justify-between gap-2 mb-1">
               <span class="text-[10px] font-mono font-bold text-peppermint">✨ LỜI CHÚC ĐÃ ĐÍNH LÊN THIỆP:</span>
@@ -856,15 +807,12 @@
             <p id="current-wish-text" class="text-xs font-medium text-forestText leading-relaxed whitespace-pre-line"></p>
           </div>
 
-          <!-- Danh sách toàn bộ lời chúc (Mở khóa sau khi bốc túi mù) -->
           <div id="all-wishes-drawer" class="hidden mt-3 pt-2.5 border-t border-dashed border-avocadoMedium">
             <button id="toggle-all-wishes-btn" type="button" class="w-full flex items-center justify-between text-xs font-candy font-bold text-avocadoDark hover:text-peppermint transition py-1">
               <span>📜 Xem các lời chúc khác đã chuẩn bị sẵn (6)</span>
               <span id="wishes-arrow">▼</span>
             </button>
-            <div id="all-wishes-list" class="hidden mt-2 space-y-2 max-h-44 overflow-y-auto pr-1">
-              <!-- Render bằng JS -->
-            </div>
+            <div id="all-wishes-list" class="hidden mt-2 space-y-2 max-h-44 overflow-y-auto pr-1"></div>
           </div>
         </section>
 
@@ -885,22 +833,15 @@
             Trả lời lần lượt 4 câu hỏi nhỏ để mở khóa trọn vẹn bài thơ lục bát bật mí món quà Giáng sinh nhé!
           </p>
 
-          <!-- Khung hiển thị 4 câu thơ lục bát -->
           <div class="p-3.5 rounded-2xl bg-avocadoLight/85 border-2 border-dashed border-avocadoMedium mb-3.5">
             <div class="text-[10px] font-mono font-bold text-avocadoDark uppercase tracking-wider mb-1.5">
               📜 Bài thơ manh mối món quà:
             </div>
-            <div id="riddle-poem-lines" class="space-y-1.5 text-xs sm:text-sm font-candy">
-              <!-- Render 4 câu thơ bằng JS -->
-            </div>
+            <div id="riddle-poem-lines" class="space-y-1.5 text-xs sm:text-sm font-candy"></div>
           </div>
 
-          <!-- Khu vực câu hỏi tương tác hiện tại -->
-          <div id="riddle-question-box" class="p-3.5 rounded-2xl bg-[#FFFDF7] border-2 border-avocadoMedium">
-            <!-- Render câu hỏi 1 -> 4 bằng JS -->
-          </div>
+          <div id="riddle-question-box" class="p-3.5 rounded-2xl bg-[#FFFDF7] border-2 border-avocadoMedium"></div>
 
-          <!-- Ô để Bơ điền thử dự đoán món quà & đính lên thiệp -->
           <div id="gift-guess-wrapper" class="mt-3.5 p-3 rounded-2xl bg-[#FFF6F6] border-2 border-peppermint/40">
             <label for="gift-guess-input" class="flex items-center justify-between gap-1 font-candy font-bold text-xs text-peppermint mb-1.5">
               <span>🎁 Bơ đoán thử món quà bí mật này là gì nào?</span>
@@ -910,11 +851,11 @@
           </div>
         </section>
 
-        <!-- 3. GÓC HÍ HOÁY (MINI WHITEBOARD CANVAS) -->
+        <!-- 3. GÓC HÍ HOÁY NÂNG CẤP (VẼ NHIỀU MÀU + GÕ CHỮ + HOÀN TÁC) -->
         <section class="bg-white border-2 border-avocadoMedium rounded-[26px] p-4 sm:p-5 shadow-[0_5px_0_#C8DFC2]">
           <div class="flex items-center justify-between gap-2 mb-1">
             <span class="inline-block px-2.5 py-0.5 rounded-full bg-avocadoDark text-white font-mono text-[10px] font-bold tracking-wider">
-              🎨 GÓC HÍ HOÁY
+              🎨 GÓC HÍ HOÁY PRO
             </span>
             <label class="inline-flex items-center gap-1.5 cursor-pointer text-[11px] font-bold text-avocadoDark select-none">
               <input id="attach-doodle-checkbox" type="checkbox" checked class="accent-peppermint w-3.5 h-3.5 rounded">
@@ -922,46 +863,86 @@
             </label>
           </div>
           <h2 class="font-candy font-bold text-lg text-avocadoDark">
-            Bảng Vẽ Nhỏ Của Bơ
+            Bảng Vẽ &amp; Ghi Chú Ký Tên Của Bơ
           </h2>
           <p class="text-xs text-forestText/75 mt-0.5 mb-2.5">
-            Kẻ một đường thẳng bằng chuột, hoặc vẽ khu vườn của bơ — nét vẽ sẽ hiện ngay trong khung Polaroid trên thiệp!
+            Chọn bút vẽ 12 sắc màu hoặc bật chế độ <strong>Gõ chữ</strong> rồi chạm lên khung bên dưới để ký tên, ghi lời nhắn xinh xắn!
           </p>
 
-          <!-- Thanh công cụ vẽ kiểu Whiteboard -->
-          <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2 bg-avocadoLight/80 p-2 rounded-2xl border border-avocadoMedium">
-            <!-- Bảng màu cơ bản -->
-            <div class="flex items-center gap-1.5" id="doodle-colors">
-              <button type="button" data-color="#2B3A2E" class="color-swatch active" style="background-color: #2B3A2E;" title="Xanh than"></button>
-              <button type="button" data-color="#E63946" class="color-swatch" style="background-color: #E63946;" title="Đỏ Noel"></button>
-              <button type="button" data-color="#4A7C59" class="color-swatch" style="background-color: #4A7C59;" title="Xanh bơ"></button>
-              <button type="button" data-color="#D4A373" class="color-swatch" style="background-color: #D4A373;" title="Nâu bánh gừng"></button>
-              <button type="button" data-color="#3B82F6" class="color-swatch" style="background-color: #3B82F6;" title="Xanh tuyết"></button>
-              <button type="button" data-color="#FFFDF7" class="color-swatch" style="background-color: #FFFDF7; border-color: #C8DFC2;" title="Tẩy"></button>
+          <!-- Thanh công cụ nâng cấp -->
+          <div class="space-y-2 mb-2.5 bg-avocadoLight/85 p-2.5 rounded-2xl border border-avocadoMedium">
+            <!-- Hàng 1: Chế độ công cụ + Kích cỡ + Hoàn tác / Xóa -->
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+              <div class="flex items-center gap-1">
+                <button type="button" id="tool-draw-btn" class="px-2.5 py-1 rounded-full bg-avocadoDark text-white text-[11px] font-candy font-bold shadow-sm transition">
+                  ✏️ Bút vẽ
+                </button>
+                <button type="button" id="tool-text-btn" class="px-2.5 py-1 rounded-full bg-white text-forestText border border-avocadoMedium text-[11px] font-candy font-bold hover:border-avocadoDark transition">
+                  Aa Gõ chữ
+                </button>
+              </div>
+
+              <div class="flex items-center gap-1">
+                <button type="button" data-size="3" class="brush-size-btn px-2 py-0.5 rounded-full bg-avocadoDark text-white text-[10px] font-bold">Nhỏ</button>
+                <button type="button" data-size="6" class="brush-size-btn px-2 py-0.5 rounded-full bg-white text-forestText border border-avocadoMedium text-[10px] font-bold">Vừa</button>
+                <button type="button" data-size="11" class="brush-size-btn px-2 py-0.5 rounded-full bg-white text-forestText border border-avocadoMedium text-[10px] font-bold">To</button>
+              </div>
+
+              <div class="flex items-center gap-1">
+                <button id="undo-doodle-btn" type="button" class="px-2 py-0.5 rounded-full bg-white hover:bg-avocadoLight border border-avocadoMedium text-forestText text-[10px] font-bold transition" title="Hoàn tác 1 bước">
+                  ↩️ Hoàn tác
+                </button>
+                <button id="clear-doodle-btn" type="button" class="px-2 py-0.5 rounded-full bg-white hover:bg-peppermint hover:text-white border border-peppermint/50 text-peppermint text-[10px] font-bold transition" title="Xóa toàn bộ bảng vẽ">
+                  🗑️ Xóa
+                </button>
+              </div>
             </div>
 
-            <!-- Nét bút & Xóa -->
-            <div class="flex items-center gap-1">
-              <button type="button" data-size="3" class="brush-size-btn px-2 py-0.5 rounded-full bg-avocadoDark text-white text-[10px] font-bold">Mảnh</button>
-              <button type="button" data-size="6" class="brush-size-btn px-2 py-0.5 rounded-full bg-white text-forestText border border-avocadoMedium text-[10px] font-bold">Vừa</button>
-              <button type="button" data-size="11" class="brush-size-btn px-2 py-0.5 rounded-full bg-white text-forestText border border-avocadoMedium text-[10px] font-bold">To</button>
-              <button id="clear-doodle-btn" type="button" class="ml-0.5 px-2 py-0.5 rounded-full bg-white hover:bg-peppermint hover:text-white border border-peppermint/50 text-peppermint text-[10px] font-bold transition" title="Xóa bảng vẽ">
-                Xóa
-              </button>
+            <!-- Hàng 2: 12 Màu sắc đa dạng + Color Picker tự do -->
+            <div class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-dashed border-avocadoMedium/70" id="doodle-colors">
+              <button type="button" data-color="#2B3A2E" class="color-swatch active" style="background-color: #2B3A2E;" title="Xanh than đậm"></button>
+              <button type="button" data-color="#E63946" class="color-swatch" style="background-color: #E63946;" title="Đỏ Noel"></button>
+              <button type="button" data-color="#FF6B8B" class="color-swatch" style="background-color: #FF6B8B;" title="Hồng dâu"></button>
+              <button type="button" data-color="#F77F00" class="color-swatch" style="background-color: #F77F00;" title="Cam quýt"></button>
+              <button type="button" data-color="#FCBF49" class="color-swatch" style="background-color: #FCBF49;" title="Vàng nắng"></button>
+              <button type="button" data-color="#4A7C59" class="color-swatch" style="background-color: #4A7C59;" title="Xanh lá bơ"></button>
+              <button type="button" data-color="#2EC4B6" class="color-swatch" style="background-color: #2EC4B6;" title="Xanh bạc hà"></button>
+              <button type="button" data-color="#3B82F6" class="color-swatch" style="background-color: #3B82F6;" title="Xanh da trời"></button>
+              <button type="button" data-color="#8B5CF6" class="color-swatch" style="background-color: #8B5CF6;" title="Tím oải hương"></button>
+              <button type="button" data-color="#D4A373" class="color-swatch" style="background-color: #D4A373;" title="Nâu bánh gừng"></button>
+              <button type="button" data-color="#7F5539" class="color-swatch" style="background-color: #7F5539;" title="Nâu sô-cô-la"></button>
+              <button type="button" data-color="#FFFDF7" class="color-swatch" style="background-color: #FFFDF7; border-color: #9EC495;" title="Tẩy màu nền"></button>
+
+              <!-- Chọn màu tùy ý -->
+              <label class="ml-auto inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white border border-avocadoMedium text-[10px] font-bold text-forestText cursor-pointer hover:border-avocadoDark" title="Chọn màu bất kỳ">
+                <span>🎨</span>
+                <input id="custom-color-picker" type="color" value="#E63946" class="w-4 h-4 p-0 border-0 bg-transparent cursor-pointer">
+              </label>
             </div>
           </div>
 
-          <!-- Khung Canvas vẽ -->
-          <div class="relative rounded-2xl border-2 border-dashed border-avocadoMedium bg-[#FFFDF7] overflow-hidden">
-            <canvas id="doodle-canvas" width="420" height="170" class="w-full h-[155px] block"></canvas>
-            <div id="doodle-placeholder" class="pointer-events-none absolute inset-0 flex items-center justify-center text-xs text-forestText/35 font-candy font-bold">
-              ✏️ Chạm hoặc kéo chuột vào đây để vẽ hí hoáy...
+          <!-- Khung Canvas vẽ & gõ chữ -->
+          <div id="doodle-board-container" class="relative rounded-2xl border-2 border-dashed border-avocadoMedium bg-[#FFFDF7] overflow-hidden">
+            <canvas id="doodle-canvas" width="420" height="185" class="w-full h-[170px] block cursor-crosshair"></canvas>
+
+            <!-- Ô nhập chữ nổi khi bấm vào canvas ở chế độ Gõ chữ -->
+            <div id="canvas-text-overlay" class="hidden absolute z-20 flex items-center gap-1 bg-white/95 p-1.5 rounded-xl border-2 border-peppermint shadow-md">
+              <input id="canvas-text-input" type="text" maxlength="42" placeholder="Gõ chữ của Bơ..." class="w-36 sm:w-44 px-2 py-1 text-xs font-candy font-bold text-forestText bg-avocadoLight/60 rounded-lg focus:outline-none">
+              <button type="button" id="confirm-canvas-text-btn" class="px-2 py-1 rounded-lg bg-peppermint text-white text-[10px] font-bold hover:brightness-105">
+                Đặt
+              </button>
+              <button type="button" id="cancel-canvas-text-btn" class="px-1.5 py-1 rounded-lg bg-gray-100 text-forestText/70 text-[10px] font-bold hover:bg-gray-200">
+                ✕
+              </button>
+            </div>
+
+            <div id="doodle-placeholder" class="pointer-events-none absolute inset-0 flex items-center justify-center text-xs text-forestText/40 font-candy font-bold text-center px-4">
+              ✏️ Kéo chuột để vẽ tự do hoặc chọn "Aa Gõ chữ" rồi chạm vào đây!
             </div>
           </div>
         </section>
 
       </aside>
-      <!-- END CỘT PHẢI (4 PHẦN) -->
 
     </div>
   </main>
@@ -975,14 +956,8 @@
   </div>
 
   <script>
-    // ==========================================
-    // CẤU HÌNH NHANH: BẬT / TẮT MÀN MỞ KHÓA MẬT MÃ KHI MỚI VÀO WEB
-    // ==========================================
     const ENABLE_UNLOCK_ON_LOAD = true;
 
-    // ==========================================
-    // 0. DỮ LIỆU & ÂM THANH MINIGAME MỞ KHÓA MẬT MÃ
-    // ==========================================
     const UNLOCK_SEQUENCE = [
       { emoji: '🥑', name: 'Bơ Trưởng Đoàn', clue: 'Mở màn là trái bơ xanh mướt! Tiếp theo là trái cây màu vàng ...' },
       { emoji: '🍌', name: 'Chuối Vàng', clue: 'Chuẩn luôn! Sau Chuối là một bạn thú bông trắng muốt kêu be be...' },
@@ -1239,7 +1214,6 @@
       document.getElementById('unlock-clue-text').textContent = `Bật mí nè: Cư dân tiếp theo là ${expected.name} (${expected.emoji})!`;
     });
 
-    // Hiệu ứng Pháo Giấy Kẹo Ngọt khi mở khóa thành công
     function launchConfettiBurst() {
       const cCanvas = document.getElementById('confetti-canvas');
       const ctx = cCanvas.getContext('2d');
@@ -1288,9 +1262,6 @@
       tickConfetti();
     }
 
-    // ==========================================
-    // 1. DANH MỤC 8 NHÓM & DỮ LIỆU ĐỊA ĐIỂM / TÍCH CHỌN ẨM THỰC & CHARITY
-    // ==========================================
     const CATEGORIES = [
       { id: 'workshop', icon: '🕯️', label: 'Workshop thủ công', desc: 'Làm nến, gốm, bánh gừng', mode: 'cards' },
       { id: 'entertainment', icon: '🎬', label: 'Phim ảnh, Music Box & Booth', desc: 'Xem phim, hộp nhạc, photobooth', mode: 'cards' },
@@ -1310,9 +1281,8 @@
     };
 
     const ALL_PLACES = [
-      // --- 1. WORKSHOP THỦ CÔNG (8) ---
       { id: 1, cat: 'workshop', indoor: true, name: 'Sucrée Bakehouse - Workshop làm bánh', exp: 'Không gian tiệm bánh ấm áp ngay sát Bách Khoa, có sẵn cốt bánh quy gừng mới nướng và kem đường nhiều màu để tự trang trí.', address: '385 P. Trần Đại Nghĩa, Hai Bà Trưng', hours: '09:00 – 20:30', duration: 90 },
-      { id: 2, cat: 'workshop', indoor: true, name: 'Workshop Candles', exp: 'Tự phối tinh dầu mùa đông (quế, hồi, gỗ thông) và đổ nến thơm tạo hình cây thông, người tuyết. Không gian ấm cúng, dễ gửi xe.', address: '81B P. Bùi Thị Xuân, Hai Bà Trưng', hours: '09:00 – 21:30', duration: 90 },
+      { id: 2, cat: 'workshop', indoor: true, name: 'Workshop Candles', exp: 'Tự phối tinh dầu mùa đông (quế, hồi, gỗ thông) và đổ sáp thơm tạo hình cây thông, người tuyết. Không gian ấm cúng, dễ gửi xe.', address: '81B P. Bùi Thị Xuân, Hai Bà Trưng', hours: '09:00 – 21:30', duration: 90 },
       { id: 3, cat: 'workshop', indoor: true, name: '96 Ceramics - Xưởng Gốm Thủ Công', exp: 'Nặn cốc uống cacao hoặc đĩa bánh quy rồi vẽ họa tiết bông tuyết, cây thông bằng màu men gốm. Mở muộn tới 22h.', address: '28 P. Đặng Văn Ngữ, Đống Đa', hours: '09:30 – 22:00', duration: 105 },
       { id: 4, cat: 'workshop', indoor: true, name: 'Tiệm trà và làm gốm Lagom', exp: 'Vừa thưởng trà nóng vừa nặn gốm trong không gian tách biệt, nhẹ nhàng. Phố Nguyễn Huy Tự rộng rãi nên để xe rất thoải mái.', address: '26 P. Nguyễn Huy Tự, Hai Bà Trưng', hours: '08:30 – 22:30', duration: 105 },
       { id: 5, cat: 'workshop', indoor: true, name: 'Chia.kandles - Nến Thơm Handmade', exp: 'Studio làm nến thơm và sáp thơm treo tủ/phòng thủ công, mùi hương dịu nhẹ, không gian nhỏ xinh tách khỏi phố lớn.', address: '32 Ngõ 25 P. Võ Văn Dũng, Đống Đa', hours: '09:00 – 21:00', duration: 90 },
@@ -1320,7 +1290,6 @@
       { id: 7, cat: 'workshop', indoor: true, name: 'Authentic Bat Trang - Ceramic Workshop', exp: 'Vẽ gốm nghệ thuật Bát Tràng ngay khu trung tâm, nhiều phôi gốm xinh để tự tay trang trí quà lưu niệm.', address: '115 P. Hàng Gai, Hoàn Kiếm', hours: '07:00 – 23:30', duration: 90 },
       { id: 8, cat: 'workshop', indoor: true, name: 'Bảo tàng Boardgame Mazzy', exp: 'Chơi các boardgame tương tác nhẹ nhàng trong phòng ấm áp, rất hợp nếu trời mưa lạnh không muốn di chuyển ngoài đường.', address: '75 Ngõ 6 P. Đặng Văn Ngữ, Đống Đa', hours: '09:00 – 23:00', duration: 90 },
 
-      // --- 2. PHIM ẢNH, MUSIC BOX & PHOTOBOOTH (10) ---
       { id: 63, cat: 'entertainment', indoor: true, name: 'Muzic box kinh tế quốc dân, Music box, Karaoke box, Music Box KTQD', exp: 'Phòng box riêng tư ấm áp ngay khu Kinh Tế Quốc Dân – Bách Khoa, thoải mái nghe nhạc Giáng sinh và hát cùng nhau.', address: 'Khu Kinh Tế Quốc Dân – Trần Đại Nghĩa, Hai Bà Trưng', hours: '09:00 – 23:30', duration: 90 },
       { id: 64, cat: 'entertainment', indoor: true, name: 'Chúp Chill MUSIC BOX Trần Đại Nghĩa', exp: 'Không gian music box xinh xắn, riêng tư ngay sát Bách Khoa trên phố Trần Đại Nghĩa, cực tiện ghé chơi không phải đi xa.', address: 'P. Trần Đại Nghĩa, Hai Bà Trưng', hours: '09:00 – 23:30', duration: 90 },
       { id: 25, cat: 'entertainment', indoor: true, name: 'Nhà hát Tuổi Trẻ Việt Nam', exp: 'Xem kịch nói, hài kịch hoặc chương trình nghệ thuật buổi tối trong nhà hát ấm cúng, bãi gửi xe ngay trong sân rất rộng.', address: '11 P. Ngô Thì Nhậm, Hai Bà Trưng', hours: '19:30 – 22:00', duration: 120 },
@@ -1332,7 +1301,6 @@
       { id: 47, cat: 'entertainment', indoor: true, name: 'Photo Razzle Dazzle', exp: 'Chụp ảnh lấy ngay tông màu vintage ấm áp, hợp lưu giữ kỷ niệm cuối năm.', address: '4B P. Hàng Bài, Hoàn Kiếm', hours: '09:00 – 23:00', duration: 30 },
       { id: 48, cat: 'entertainment', indoor: true, name: 'Photoism', exp: 'Phòng chụp photobooth tự động mở khuya ngay gần khu Nhà Thờ.', address: '12 P. Nhà Thờ, Hoàn Kiếm', hours: '09:00 – 01:30', duration: 30 },
 
-      // --- 3. CAFE DECOR & CHILL (11) ---
       { id: 9, cat: 'cafe', indoor: true, name: 'The Sipping Bar - Waterfront', exp: 'Nằm trong công viên Thống Nhất đối diện Bách Khoa, view thẳng mặt hồ Bảy Mẫu lung linh đèn tối, có khu trong nhà ấm áp.', address: 'Công viên Thống Nhất, mặt Đ. Đại Cồ Việt', hours: '09:00 – 22:00', duration: 75 },
       { id: 10, cat: 'cafe', indoor: true, name: 'Stereo Coffee (Không gian nhạc cổ điển)', exp: 'Không gian hoài cổ với ánh đèn vàng dịu, dàn âm thanh chất lượng bật nhạc Giáng sinh nhẹ nhàng, rất hợp ngồi trò chuyện.', address: '77 P. Tuệ Tĩnh, Hai Bà Trưng', hours: '07:30 – 23:00', duration: 75 },
       { id: 16, cat: 'cafe', indoor: true, name: 'Quán Cầm (Cafe & Nhạc nhẹ)', exp: 'Không gian gác 3 hoài niệm, yên tĩnh và ấm áp với những bản nhạc nhẹ nhàng tách biệt hẳn khỏi sự ồn ào phố xá.', address: 'Gác 3, 06 P. Nguyễn Thượng Hiền, Hai Bà Trưng', hours: '09:00 – 21:30', duration: 75 },
@@ -1345,28 +1313,24 @@
       { id: 18, cat: 'cafe', indoor: true, name: 'THAIYEN CAFE', exp: 'Không gian gọn gàng, mùi cà phê rang thơm ấm dưới hàng cây phố Nguyễn Du, đường rộng dễ tạt xe.', address: '71A P. Nguyễn Du, Hai Bà Trưng', hours: '07:30 – 22:00', duration: 60 },
       { id: 19, cat: 'cafe', indoor: true, name: 'Tiệm Nhà Xoài Coffee', exp: 'Quán nhỏ xinh, gần gũi ngay sát khu Bách Khoa – Bạch Mai, không khí ấm áp như ở nhà.', address: '12 P. Hồng Mai, Hai Bà Trưng', hours: '08:00 – 22:30', duration: 60 },
 
-      // --- 4. SÁCH VỞ & HIỆU SÁCH ĐỘC LẬP (5) ---
       { id: 20, cat: 'books', indoor: true, name: 'Đông Tây Cafe Sách Tạ Quang Bửu', exp: 'Cafe sách lâu đời ngay trong khu tập thể Bách Khoa, không gian yên tĩnh nhiều đầu sách hay, cực tiện di chuyển.', address: '103 K2 Ngõ 48 P. Tạ Quang Bửu, Hai Bà Trưng', hours: '07:00 – 22:30', duration: 75 },
       { id: 21, cat: 'books', indoor: true, name: 'Phố Sách Hà Nội (Phố 19/12)', exp: 'Không gian đi bộ có mái che thoáng đãng, nhiều hiệu sách nhỏ xinh và ghế gỗ nghỉ chân, mưa nhẹ vẫn dạo được.', address: 'P. 19 Tháng 12, Hoàn Kiếm', hours: '08:00 – 22:00', duration: 60 },
       { id: 22, cat: 'books', indoor: true, name: 'Bookworm Bookstreet Kiosk', exp: 'Kiosk sách ngoại văn, bưu thiếp Giáng sinh và nhiều món quà lưu niệm nhỏ xinh trong lòng Phố Sách.', address: 'Kiosk Phố Sách P. 19 Tháng 12, Hoàn Kiếm', hours: '09:30 – 19:30', duration: 45 },
       { id: 23, cat: 'books', indoor: true, name: 'Nhà sách Mão', exp: 'Tiệm sách gác xép cổ điển mang đậm chất Hà Nội xưa, không gian ấm cúng tách biệt với nhịp sống hối hả bên dưới.', address: 'Tầng 2, 5 P. Đinh Lễ, Hoàn Kiếm', hours: '09:00 – 21:00', duration: 60 },
       { id: 24, cat: 'books', indoor: true, name: 'Tranquil Books & Coffee', exp: 'Cafe sách yên tĩnh với ánh đèn vàng ấm, nhạc không lời dịu nhẹ và góc viết bưu thiếp rất chill.', address: '5 P. Nguyễn Quang Bích, Hoàn Kiếm', hours: '08:00 – 22:00', duration: 75 },
 
-      // --- 5. NHÀ THỜ & KHÔNG KHÍ GIÁNG SINH (5) ---
       { id: 41, cat: 'church', indoor: false, name: 'Nhà thờ Hàm Long', exp: 'Kiến trúc Gothic cổ kính, hang đá Giáng sinh làm rất công phu nhưng thoáng và dễ tạt xe hơn khu Nhà Thờ Lớn.', address: '21 P. Hàm Long, Hoàn Kiếm', hours: 'Mở cửa tối', duration: 45 },
       { id: 42, cat: 'church', indoor: false, name: 'Nhà Thờ Sainte Marie', exp: 'Không gian yên bình, trang nhã giữa lòng phố Hai Bà Trưng, hợp ghé dạo nhẹ nhàng buổi tối.', address: '37 P. Hai Bà Trưng, Hoàn Kiếm', hours: 'Mở cửa tối', duration: 40 },
       { id: 43, cat: 'church', indoor: false, name: 'Nhà Thờ Giáo Xứ Tân Lạc', exp: 'Nằm ngay sát khu Bách Khoa – Bạch Mai, không khí Giáng sinh ấm cúng, gần gũi, đi xe chỉ mất 3–5 phút.', address: '17 Ngõ Tân Lạc, P. Bạch Mai, Hai Bà Trưng', hours: 'Mở cửa tối', duration: 30 },
       { id: 44, cat: 'church', indoor: false, name: 'Nhà thờ Chính tòa Thánh Giuse (Nhà Thờ Lớn)', exp: 'Không khí lễ hội sôi động nhất thành phố với cây thông khổng lồ trước quảng trường (nên đi sau 21:30 cho đỡ đông).', address: '1 P. Nhà Thờ, Hoàn Kiếm', hours: 'Cả ngày', duration: 45 },
       { id: 40, cat: 'church', indoor: false, name: 'Phố Hàng Mã', exp: 'Ngắm phố phường rực rỡ sắc đỏ xanh của đồ trang trí Noel, mua bờm tuần lộc hoặc phụ kiện chụp ảnh.', address: 'P. Hàng Mã, Hoàn Kiếm', hours: 'Cả ngày', duration: 45 },
 
-      // --- 6. DẠO PHỐ & HỒ MÁT (5) ---
       { id: 35, cat: 'outdoor', indoor: false, name: 'Công viên Thống Nhất & Hồ Bảy Mẫu', exp: 'Dạo bộ ven hồ hít thở không khí lạnh đầu tối ngay sát Bách Khoa, gửi xe cổng Trần Nhân Tông hoặc Đại Cồ Việt rất tiện.', address: 'Mặt Đ. Đại Cồ Việt / Trần Nhân Tông, Hai Bà Trưng', hours: '06:00 – 22:00', duration: 45 },
       { id: 36, cat: 'outdoor', indoor: false, name: 'Hồ Thiền Quang', exp: 'Cung đường dạo bộ ven hồ rợp bóng cây cổ thụ, yên bình và thoáng đãng hơn hẳn khu vực Hồ Gươm.', address: 'Đ. Nguyễn Du – Trần Bình Trọng, Hai Bà Trưng', hours: 'Cả ngày', duration: 45 },
       { id: 37, cat: 'outdoor', indoor: false, name: 'Vườn Hoa Pasteur', exp: 'Vườn hoa nhỏ yên bình nằm giữa khu biệt thự Pháp cổ rợp bóng cây.', address: '68 P. Trần Thánh Tông, Hai Bà Trưng', hours: 'Cả ngày', duration: 30 },
       { id: 38, cat: 'outdoor', indoor: false, name: 'Vườn hoa Con Cóc (Diên Hồng)', exp: 'Không gian mở thoáng đãng ngay cạnh Nhà hát Lớn và Khách sạn Metropole trang trí Giáng sinh lộng lẫy.', address: 'P. Ngô Quyền, Hoàn Kiếm', hours: 'Cả ngày', duration: 45 },
       { id: 39, cat: 'outdoor', indoor: true, name: 'Vincom Center Bà Triệu', exp: 'Cách Bách Khoa hơn 1km, có sảnh trang trí cây thông lớn, bên trong trung tâm thương mại ấm áp và hầm gửi xe rộng.', address: '191 P. Bà Triệu, Hai Bà Trưng', hours: '10:00 – 22:00', duration: 60 },
 
-      // --- 7. ẨM THỰC MÙA ĐÔNG (TÍCH CHỌN NGẮN GỌN KHÔNG CHÚ THÍCH DÀI) ---
       { id: 49, cat: 'food', indoor: true, isCuisineType: true, name: '🍣 Đồ Nhật (Nướng / Ramen)', address: 'Khu Triệu Việt Vương – Bùi Thị Xuân', duration: 90 },
       { id: 50, cat: 'food', indoor: true, isCuisineType: true, name: '🥘 Đồ Hàn (Lẩu / Gà phô mai)', address: 'Khu Hai Bà Trưng – Xã Đàn', duration: 90 },
       { id: 51, cat: 'food', indoor: true, isCuisineType: true, name: '🥟 Đồ Trung (Dimsum / Lẩu cay)', address: 'Khu Bà Triệu – Phan Chu Trinh', duration: 90 },
@@ -1375,7 +1339,6 @@
       { id: 54, cat: 'food', indoor: true, isCuisineType: true, name: '🍲 Lẩu nóng mùa đông', address: 'Khu Hoa Lư – Đại Cồ Việt', duration: 90 },
       { id: 55, cat: 'food', indoor: true, isCuisineType: true, name: '🥢 Đồ Việt / Ăn vặt nóng', address: 'Khu Yết Kiêu – Tạ Quang Bửu', duration: 75 },
 
-      // --- 8. SẺ CHIA & CHARITY (TÍCH CHỌN GÓI QUÀ NGẮN GỌN) ---
       { id: 59, cat: 'charity', indoor: true, isCharityPack: true, name: '🥛 Sữa hộp + Bánh ngọt / Bánh mì mềm', address: 'Tuyến Lê Duẩn – Trần Nhân Tông – Hồ Gươm', duration: 45 },
       { id: 60, cat: 'charity', indoor: true, isCharityPack: true, name: '🍞 Bánh mì nóng + Sữa ấm mang đi', address: 'Khu Bách Khoa – Giải Phóng – Bạch Mai', duration: 45 },
       { id: 61, cat: 'charity', indoor: true, isCharityPack: true, name: '🧣 Tất ấm + Bao tay + Miếng dán giữ nhiệt', address: 'Dọc Tràng Thi – Ga Hà Nội – Phố Cổ', duration: 45 },
@@ -1397,9 +1360,6 @@
       }
     });
 
-    // ==========================================
-    // 2. TRẠNG THÁI ỨNG DỤNG (KHỞI TẠO SẠCH, KHÔNG TỰ CHỌN SẴN CHẶNG HAY LỜI CHÚC)
-    // ==========================================
     const state = {
       selectedCategories: [],
       startTime: '15:30',
@@ -1457,9 +1417,6 @@
       }
     ];
 
-    // ==========================================
-    // 2.5. CÁC HÀM TRỢ GIÚP DỮ LIỆU & LỊCH TRÌNH
-    // ==========================================
     function getCatObj(catId) {
       return CATEGORIES.find(c => c.id === catId) || null;
     }
@@ -1580,9 +1537,6 @@
       });
     }
 
-    // ==========================================
-    // 3. RENDER BƯỚC 1 & BƯỚC 2 (TÁCH TỪNG MỤC RIÊNG BIỆT)
-    // ==========================================
     function renderCategorySelector() {
       const grid = document.getElementById('category-selector-grid');
       if (!grid) return;
@@ -1647,7 +1601,6 @@
         return;
       }
 
-      // Render từng nhóm đã chọn thành từng section tách biệt hoàn toàn
       const activeCats = CATEGORIES.filter(c => state.selectedCategories.includes(c.id));
 
       activeCats.forEach(cat => {
@@ -1655,7 +1608,6 @@
         const sectionBox = document.createElement('div');
         sectionBox.className = 'bg-white/95 border-2 border-avocadoMedium rounded-[26px] p-5 sm:p-6 shadow-[0_5px_0_#C8DFC2]';
 
-        // TRƯỜNG HỢP 1: NHÓM TÍCH CHỌN KIỂU BÀI KIỂM TRA + Ô ĐỀ XUẤT THÊM (ẨM THỰC & CHARITY)
         if (cat.mode === 'checklist') {
           const isFood = cat.id === 'food';
           const customValue = isFood ? state.customFoodIdea : state.customCharityIdea;
@@ -1680,7 +1632,6 @@
               </span>
             </div>
 
-            <!-- Danh sách ô tích chọn kiểu bài kiểm tra (Không chú thích rườm rà) -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4">
               ${placesInCat.map(place => {
                 const isChecked = state.itinerary.some(item => item.placeId === place.id);
@@ -1700,7 +1651,6 @@
               }).join('')}
             </div>
 
-            <!-- Ô đề xuất thêm -->
             <div class="p-3 rounded-2xl bg-avocadoLight/80 border border-avocadoMedium flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
               <div class="flex-1 flex items-center gap-2">
                 <span class="text-sm shrink-0">✍️</span>
@@ -1722,7 +1672,6 @@
             </div>
           `;
 
-          // Sự kiện tích chọn từng dòng
           sectionBox.querySelectorAll('.quiz-option-row').forEach(row => {
             row.addEventListener('click', () => {
               const pid = parseInt(row.dataset.placeId, 10);
@@ -1730,7 +1679,6 @@
             });
           });
 
-          // Sự kiện nhập & thêm đề xuất riêng
           const customInput = sectionBox.querySelector('.custom-checklist-input');
           const customBtn = sectionBox.querySelector('.add-custom-checklist-btn');
 
@@ -1769,7 +1717,6 @@
           });
 
         } else {
-          // TRƯỜNG HỢP 2: CÁC NHÓM ĐỊA ĐIỂM DẠNG THẺ RIÊNG BIỆT TỪNG NHÓM
           sectionBox.innerHTML = `
             <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b-2 border-dashed border-avocadoMedium">
               <div class="flex items-center gap-2">
@@ -1985,9 +1932,6 @@
       }
     }
 
-    // ==========================================
-    // 6. RENDER TẤM VÉ TỔNG KẾT (THIỆP POSTCARD + 13 EMOJI)
-    // ==========================================
     function renderTicket() {
       const timedStops = computeTimedSchedule();
       document.getElementById('ticket-code').textContent = state.ticketCode;
@@ -1997,7 +1941,6 @@
         : '☀️ Ngày trời đẹp';
       document.getElementById('ticket-count-badge').textContent = `📍 ${timedStops.length} điểm dừng`;
 
-      // Chỉ hiển thị lời chúc nếu Bơ đã bốc túi mù
       const wishBox = document.getElementById('ticket-wish-box');
       const wishText = document.getElementById('ticket-wish-text');
       if (state.selectedWish) {
@@ -2112,9 +2055,6 @@
       }
     }
 
-    // ==========================================
-    // 6.5. LOGIC TÚI MÙ LỜI CHÚC & GÓC HÍ HOÁY
-    // ==========================================
     function unboxRandomWish() {
       const pool = BLIND_BAG_WISHES.filter(w => !state.selectedWish || w.id !== state.selectedWish.id);
       const picked = pool[Math.floor(Math.random() * pool.length)];
@@ -2175,9 +2115,6 @@
       arrow.textContent = isHidden ? '▲' : '▼';
     });
 
-    // ==========================================
-    // 6.6. LOGIC GIẢI ĐỐ 4 MANH MỐI QUÀ BÍ MẬT
-    // ==========================================
     function renderGiftRiddleModule() {
       const countEl = document.getElementById('riddle-unlocked-count');
       if (countEl) countEl.textContent = state.riddleUnlockedCount;
@@ -2363,19 +2300,122 @@
       renderTicket();
     });
 
-    // Bảng vẽ Góc Hí Hoáy (Whiteboard)
+    // ==========================================
+    // BẢNG VẼ & GÕ CHỮ GÓC HÍ HOÁY NÂNG CẤP
+    // ==========================================
     const doodleCanvas = document.getElementById('doodle-canvas');
     const dCtx = doodleCanvas.getContext('2d');
+    const doodleBoardContainer = document.getElementById('doodle-board-container');
+    const textOverlay = document.getElementById('canvas-text-overlay');
+    const textInput = document.getElementById('canvas-text-input');
+
     let isDrawing = false;
     let brushColor = '#2B3A2E';
     let brushSize = 3;
+    let doodleToolMode = 'draw'; // 'draw' | 'text'
+    let doodleHistory = [];
+    let pendingTextCanvasPos = { x: 40, y: 60 };
+
+    function saveDoodleSnapshot() {
+      if (doodleHistory.length >= 25) {
+        doodleHistory.shift();
+      }
+      doodleHistory.push(doodleCanvas.toDataURL('image/png'));
+    }
 
     function initDoodleBoard() {
       dCtx.fillStyle = '#FFFDF7';
       dCtx.fillRect(0, 0, doodleCanvas.width, doodleCanvas.height);
       dCtx.lineCap = 'round';
       dCtx.lineJoin = 'round';
+      doodleHistory = [doodleCanvas.toDataURL('image/png')];
+      hideTextOverlay();
     }
+
+    function setDoodleToolMode(mode) {
+      doodleToolMode = mode;
+      const drawBtn = document.getElementById('tool-draw-btn');
+      const textBtn = document.getElementById('tool-text-btn');
+
+      if (mode === 'draw') {
+        drawBtn.className = 'px-2.5 py-1 rounded-full bg-avocadoDark text-white text-[11px] font-candy font-bold shadow-sm transition';
+        textBtn.className = 'px-2.5 py-1 rounded-full bg-white text-forestText border border-avocadoMedium text-[11px] font-candy font-bold hover:border-avocadoDark transition';
+        doodleCanvas.style.cursor = 'crosshair';
+        hideTextOverlay();
+      } else {
+        textBtn.className = 'px-2.5 py-1 rounded-full bg-peppermint text-white text-[11px] font-candy font-bold shadow-sm transition';
+        drawBtn.className = 'px-2.5 py-1 rounded-full bg-white text-forestText border border-avocadoMedium text-[11px] font-candy font-bold hover:border-avocadoDark transition';
+        doodleCanvas.style.cursor = 'text';
+      }
+    }
+
+    document.getElementById('tool-draw-btn').addEventListener('click', () => setDoodleToolMode('draw'));
+    document.getElementById('tool-text-btn').addEventListener('click', () => {
+      setDoodleToolMode('text');
+      showToast('✍️ Chạm vào vị trí bất kỳ trên bảng để gõ chữ!');
+    });
+
+    function showTextOverlayAt(clientX, clientY) {
+      const rect = doodleCanvas.getBoundingClientRect();
+      const scaleX = doodleCanvas.width / rect.width;
+      const scaleY = doodleCanvas.height / rect.height;
+
+      const relX = clientX - rect.left;
+      const relY = clientY - rect.top;
+
+      pendingTextCanvasPos = {
+        x: Math.max(12, Math.min(doodleCanvas.width - 30, relX * scaleX)),
+        y: Math.max(24, Math.min(doodleCanvas.height - 12, relY * scaleY))
+      };
+
+      const leftPx = Math.max(6, Math.min(rect.width - 235, relX));
+      const topPx = Math.max(6, Math.min(rect.height - 44, relY - 14));
+
+      textOverlay.style.left = `${leftPx}px`;
+      textOverlay.style.top = `${topPx}px`;
+      textOverlay.classList.remove('hidden');
+      textInput.value = '';
+      textInput.style.color = brushColor === '#FFFDF7' ? '#2B3A2E' : brushColor;
+      setTimeout(() => textInput.focus(), 10);
+    }
+
+    function hideTextOverlay() {
+      textOverlay.classList.add('hidden');
+      textInput.value = '';
+    }
+
+    function commitCanvasText() {
+      const content = textInput.value.trim();
+      if (!content) {
+        hideTextOverlay();
+        return;
+      }
+
+      document.getElementById('doodle-placeholder').classList.add('hidden');
+      const fontSize = brushSize <= 3 ? 18 : (brushSize <= 6 ? 24 : 31);
+      dCtx.save();
+      dCtx.font = `700 ${fontSize}px Quicksand, "Be Vietnam Pro", sans-serif`;
+      dCtx.fillStyle = brushColor === '#FFFDF7' ? '#2B3A2E' : brushColor;
+      dCtx.textBaseline = 'middle';
+      dCtx.fillText(content, pendingTextCanvasPos.x, pendingTextCanvasPos.y);
+      dCtx.restore();
+
+      state.hasDoodle = true;
+      saveDoodleSnapshot();
+      hideTextOverlay();
+      renderTicket();
+    }
+
+    document.getElementById('confirm-canvas-text-btn').addEventListener('click', commitCanvasText);
+    document.getElementById('cancel-canvas-text-btn').addEventListener('click', hideTextOverlay);
+    textInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        commitCanvasText();
+      } else if (e.key === 'Escape') {
+        hideTextOverlay();
+      }
+    });
 
     function getDoodleCoords(e) {
       const rect = doodleCanvas.getBoundingClientRect();
@@ -2385,20 +2425,34 @@
       const clientY = e.touches ? e.touches[0].clientY : e.clientY;
       return {
         x: (clientX - rect.left) * scaleX,
-        y: (clientY - rect.top) * scaleY
+        y: (clientY - rect.top) * scaleY,
+        clientX,
+        clientY
       };
     }
 
     function startDoodle(e) {
+      const pos = getDoodleCoords(e);
+      if (doodleToolMode === 'text') {
+        if (e.cancelable) e.preventDefault();
+        showTextOverlayAt(pos.clientX, pos.clientY);
+        return;
+      }
+
       isDrawing = true;
       document.getElementById('doodle-placeholder').classList.add('hidden');
-      const pos = getDoodleCoords(e);
       dCtx.beginPath();
       dCtx.moveTo(pos.x, pos.y);
+      // Chấm 1 điểm ngay khi click/chạm
+      dCtx.lineTo(pos.x + 0.1, pos.y + 0.1);
+      dCtx.strokeStyle = brushColor;
+      dCtx.lineWidth = brushSize;
+      dCtx.stroke();
+      state.hasDoodle = true;
     }
 
     function drawDoodle(e) {
-      if (!isDrawing) return;
+      if (!isDrawing || doodleToolMode !== 'draw') return;
       if (e.cancelable) e.preventDefault();
       const pos = getDoodleCoords(e);
       dCtx.strokeStyle = brushColor;
@@ -2413,6 +2467,7 @@
       isDrawing = false;
       dCtx.closePath();
       if (state.hasDoodle) {
+        saveDoodleSnapshot();
         renderTicket();
       }
     }
@@ -2430,12 +2485,26 @@
       renderTicket();
     });
 
+    function selectBrushColor(hexColor, activeSwatchBtn = null) {
+      brushColor = hexColor;
+      document.querySelectorAll('#doodle-colors .color-swatch').forEach(b => b.classList.remove('active'));
+      if (activeSwatchBtn) {
+        activeSwatchBtn.classList.add('active');
+      }
+      if (!textOverlay.classList.contains('hidden')) {
+        textInput.style.color = brushColor === '#FFFDF7' ? '#2B3A2E' : brushColor;
+        textInput.focus();
+      }
+    }
+
     document.querySelectorAll('#doodle-colors .color-swatch').forEach(btn => {
       btn.addEventListener('click', () => {
-        brushColor = btn.dataset.color;
-        document.querySelectorAll('#doodle-colors .color-swatch').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
+        selectBrushColor(btn.dataset.color, btn);
       });
+    });
+
+    document.getElementById('custom-color-picker').addEventListener('input', (e) => {
+      selectBrushColor(e.target.value, null);
     });
 
     document.querySelectorAll('.brush-size-btn').forEach(btn => {
@@ -2446,6 +2515,27 @@
         });
         btn.className = 'brush-size-btn px-2 py-0.5 rounded-full bg-avocadoDark text-white text-[10px] font-bold';
       });
+    });
+
+    document.getElementById('undo-doodle-btn').addEventListener('click', () => {
+      hideTextOverlay();
+      if (doodleHistory.length <= 1) {
+        showToast('🥑 Không còn nét nào trước đó để hoàn tác!');
+        return;
+      }
+      doodleHistory.pop();
+      const prevDataUrl = doodleHistory[doodleHistory.length - 1];
+      const img = new Image();
+      img.onload = () => {
+        dCtx.clearRect(0, 0, doodleCanvas.width, doodleCanvas.height);
+        dCtx.drawImage(img, 0, 0);
+        state.hasDoodle = doodleHistory.length > 1;
+        if (!state.hasDoodle) {
+          document.getElementById('doodle-placeholder').classList.remove('hidden');
+        }
+        renderTicket();
+      };
+      img.src = prevDataUrl;
     });
 
     document.getElementById('clear-doodle-btn').addEventListener('click', () => {
@@ -2463,9 +2553,6 @@
       renderTicket();
     }
 
-    // ==========================================
-    // 7. CÁC SỰ KIỆN NÚT BẤM & XUẤT ẢNH PNG POSTCARD
-    // ==========================================
     document.getElementById('avo-auto-plan-btn').addEventListener('click', () => autoPlanFourStages(false));
     document.getElementById('reshuffle-plan-btn').addEventListener('click', () => autoPlanFourStages(true));
 
@@ -2985,9 +3072,6 @@
       }, 2600);
     }
 
-    // ==========================================
-    // 8. HIỆU ỨNG TUYẾT & CỐM KẸO PASTEL
-    // ==========================================
     const snowCanvas = document.getElementById('snow-canvas');
     const sCtx = snowCanvas.getContext('2d');
     let snowOn = true;
